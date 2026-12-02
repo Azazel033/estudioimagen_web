@@ -2,7 +2,7 @@
 
 Página de presentación y descargas de **Estudio Imagen**, editor de imágenes con IA para Windows.
 
-- Web: https://azazel033.github.io/estudioimagen-web/
+- Web: https://azazel033.github.io/estudioimagen_web/
 - Descargas: pestaña **Releases** de este repositorio. Las publica automáticamente el flujo «Instalador para testers» del repositorio (privado) del código.
 
 ## Cómo está hecha
