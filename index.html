@@ -107,6 +107,8 @@
           necesita sus piezas <code>.bin</code>.</p>
         <ul class="js-archivos archivos"><li class="nota">Buscando la última versión…</li></ul>
         <a class="boton js-todas" href="#">Ver todas las versiones</a>
+        <p class="aviso">Descarga Estudio Imagen <strong>solo desde esta página</strong>. No lo descargues de otras
+          webs: podrían ofrecer copias modificadas.</p>
       </div>
       <div class="pasos">
         <h3>Cómo instalarlo</h3>
@@ -124,6 +126,11 @@
           <li>Recomendado: tarjeta gráfica NVIDIA. Sin ella, la IA usa el procesador y va más lenta.</li>
           <li>Internet solo para descargar los modelos de IA la primera vez.</li>
         </ul>
+        <h3>Comprobar la descarga</h3>
+        <p>Cada archivo tiene una huella (SHA-256) que aparece bajo su botón y en <code>SHA256SUMS.txt</code>.
+          Para comprobar que tu descarga es la original, abre PowerShell en la carpeta de descargas y escribe:</p>
+        <pre><code>Get-FileHash .\EstudioImagen-v11-Setup.exe</code></pre>
+        <p>Si el resultado no coincide con la huella publicada, no lo instales.</p>
         <p class="nota">Para actualizar, instala la versión nueva encima: conserva los modelos descargados.
           Para desinstalar: Configuración de Windows → Aplicaciones → Estudio Imagen.</p>
       </div>
@@ -167,13 +174,17 @@
       <p>Es el aviso habitual de Windows con programas nuevos que todavía no tienen firma digital. Pulsa «Más información» y «Ejecutar de todas formas».</p></details>
     <details><summary>El instalador pide «el disco siguiente»</summary>
       <p>Falta alguna pieza <code>.bin</code>. Descarga todos los archivos de la versión y ponlos en la misma carpeta que el <code>Setup.exe</code>.</p></details>
-    <details><summary>¿Es gratis?</summary>
-      <p>Sí. Ahora mismo está en fase de pruebas y es gratuito.</p></details>
+    <details><summary>¿Es gratis? ¿Lo puedo compartir?</summary>
+      <p>Sí, es gratis, para uso personal o profesional, y las imágenes que crees son tuyas. Para compartirlo,
+        comparte el enlace de esta web: el programa no se puede subir a otras páginas ni modificar.
+        Condiciones completas en la <a href="LICENCIA.txt">licencia de uso</a>.</p></details>
   </section>
 </main>
 
 <footer>
   <p><img src="img/icono.png" alt="" width="20" height="20"> Estudio Imagen · hecho por Daniel</p>
+  <p class="nota"><a href="LICENCIA.txt">Licencia de uso</a> · Las licencias de los componentes de terceros
+    van con el programa (<code>LICENCIAS_TERCEROS.txt</code>) y con cada versión publicada.</p>
   <p class="nota">Los modelos de IA son de sus autores (Real-ESRGAN, LaMa, ISNet, GFPGAN, DDColor) y se descargan desde sus publicaciones oficiales.</p>
 </footer>
 

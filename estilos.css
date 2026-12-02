@@ -100,6 +100,12 @@ h4 { margin: 0 0 6px; font-size: 17px; color: var(--oro); }
 .pasos li { margin-bottom: 8px; }
 .pasos h3:not(:first-child) { margin-top: 24px; }
 
+.aviso { margin: 18px 0 0; padding: 10px 14px; border-left: 3px solid var(--oro); background: var(--fondo2);
+  border-radius: 6px; font-size: 14.5px; }
+pre { background: var(--fondo2); border: 1px solid var(--borde); border-radius: 6px; padding: 10px 14px; overflow-x: auto; }
+pre code { border: none; padding: 0; background: none; }
+.huella { display: block; margin: 4px 2px 0; font: 12px/1.4 Consolas, monospace; color: var(--tenue); word-break: break-all; }
+
 /* ---------- preguntas */
 details { background: var(--fondo2); border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 10px; padding: 12px 18px; }
 summary { cursor: pointer; font-weight: 600; }

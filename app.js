@@ -57,6 +57,14 @@
         enlace.innerHTML = `<span></span><span class="tam">${tamano(a.size)}</span>`;
         enlace.firstChild.textContent = a.name;
         li.appendChild(enlace);
+        // huella SHA-256 que calcula GitHub para cada archivo publicado
+        if (a.digest && a.digest.startsWith("sha256:") && !a.name.endsWith(".txt")) {
+          const h = document.createElement("span");
+          h.className = "huella";
+          h.title = "Huella SHA-256 (para comprobar la descarga)";
+          h.textContent = "SHA-256: " + a.digest.slice(7);
+          li.appendChild(h);
+        }
         lista.appendChild(li);
       });
     })
