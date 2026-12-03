@@ -36,7 +36,7 @@
     lista.appendChild(li);
   }
 
-  fetch(`https://api.github.com/repos/${C.repo}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+  fetch(`https://api.github.com/repos/${C.repo}/releases/latest`, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((v) => {
       const version = (v.name || v.tag_name || "").match(/v\d+(\.\d+)*/);
