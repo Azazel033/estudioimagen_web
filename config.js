@@ -6,4 +6,8 @@ window.CONFIG = {
   // Enlace del formulario de Google para pedir ser tester, avisar de errores o sugerir mejoras.
   // Mientras esté vacío, los botones dicen «Muy pronto».
   formulario: "",
+
+  // Correo de contacto para el aviso legal y la privacidad (derechos sobre los datos del formulario).
+  // Mientras esté vacío, la página de aviso legal dice «pendiente de publicar».
+  contacto: "",
 };

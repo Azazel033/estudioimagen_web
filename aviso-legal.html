@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviso legal y privacidad — Estudio Imagen</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="index.html"><img src="img/icono.png" alt="" width="28" height="28"> Estudio Imagen</a>
+  <nav><a href="index.html">Volver a la web</a></nav>
+</header>
+
+<main class="legal">
+  <h1>Aviso legal y privacidad</h1>
+  <p class="nota">Última actualización: 3 de diciembre de 2026</p>
+
+  <h2>1. Quién está detrás</h2>
+  <p>Esta web y el programa Estudio Imagen son un proyecto personal de <strong>Daniel</strong>, sin ánimo de lucro,
+    sin publicidad y sin venta de productos ni servicios.</p>
+  <p>Contacto: <span class="js-contacto">pendiente de publicar</span>.</p>
+
+  <h2>2. Propiedad intelectual</h2>
+  <p>El programa Estudio Imagen, sus capturas y los textos de esta web son de su autor. El programa se puede usar
+    gratis según su <a href="LICENCIA.txt">licencia de uso</a>, que no permite redistribuirlo ni modificarlo.
+    Los componentes de terceros que incluye se rigen por sus propias licencias, que acompañan al programa
+    (<code>LICENCIAS_TERCEROS.txt</code>). Los modelos de inteligencia artificial pertenecen a sus autores.</p>
+
+  <h2>3. Privacidad en esta web</h2>
+  <ul>
+    <li><strong>Sin cookies ni estadísticas.</strong> Esta web no usa cookies, no mide visitas y no muestra publicidad.</li>
+    <li><strong>Alojamiento.</strong> La web está alojada en GitHub Pages (GitHub, Inc.), que puede registrar datos
+      técnicos de la visita, como la dirección IP, por motivos de seguridad. Consulta su
+      <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaración de privacidad</a>.</li>
+    <li><strong>Descargas.</strong> Para mostrar la última versión, tu navegador consulta directamente a GitHub; los
+      archivos se descargan desde GitHub.</li>
+  </ul>
+
+  <h2>4. Formulario de contacto (testers, errores y sugerencias)</h2>
+  <p>Si rellenas el formulario, tus datos se tratan así:</p>
+  <ul>
+    <li><strong>Responsable:</strong> Daniel (contacto en el punto 1).</li>
+    <li><strong>Qué datos:</strong> los que escribas: nombre o alias, correo electrónico, datos técnicos de tu equipo
+      (versión, tarjeta gráfica) y la descripción del problema o la sugerencia. No pongas datos que no hagan falta.</li>
+    <li><strong>Para qué:</strong> gestionar la lista de testers, entender y arreglar los errores, valorar las
+      sugerencias y responderte. No se usan para publicidad ni se venden ni se ceden a nadie.</li>
+    <li><strong>Base legal:</strong> tu consentimiento al enviar el formulario. Puedes retirarlo cuando quieras.</li>
+    <li><strong>Dónde se guardan:</strong> en Google Forms (Google), que actúa como proveedor del servicio y puede
+      tratarlos fuera del Espacio Económico Europeo con las garantías legales correspondientes.</li>
+    <li><strong>Cuánto tiempo:</strong> mientras dure la fase de pruebas o hasta que pidas que se borren.</li>
+    <li><strong>Tus derechos:</strong> puedes pedir ver, corregir o borrar tus datos, oponerte a su uso, limitarlo o
+      recibir una copia, escribiendo al contacto del punto 1. Si crees que no se han respetado tus derechos, puedes
+      reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</li>
+  </ul>
+
+  <h2>5. Privacidad en el programa</h2>
+  <p>Estudio Imagen funciona en tu ordenador: <strong>tus imágenes no se envían a ningún sitio</strong> y el programa
+    no recoge ni envía datos de uso. Solo se conecta a internet para descargar los modelos de IA la primera vez que
+    usas cada función; esas descargas se hacen desde las publicaciones oficiales de sus autores en GitHub, que puede
+    registrar tu dirección IP como en cualquier descarga.</p>
+
+  <h2>6. Responsabilidad</h2>
+  <p>El programa está en fase de pruebas y se ofrece «tal cual», sin garantías. Descárgalo solo desde esta web.
+    Esta web no se hace responsable del contenido de las webs externas a las que enlaza.</p>
+</main>
+
+<footer>
+  <p><img src="img/icono.png" alt="" width="20" height="20"> Estudio Imagen · hecho por Daniel</p>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  // Contacto desde config.js
+  (function () {
+    const c = (window.CONFIG || {}).contacto;
+    if (!c) return;
+    const e = document.querySelector(".js-contacto");
+    const a = document.createElement("a");
+    a.href = "mailto:" + c;
+    a.textContent = c;
+    e.replaceChildren(a);
+  })();
+</script>
+</body>
+</html>
