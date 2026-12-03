@@ -13,5 +13,5 @@ window.CONFIG = {
 
   // Código de GoatCounter para contar visitas de forma anónima (sin cookies). Si la cuenta es
   // https://estudioimagen.goatcounter.com, el código es "estudioimagen". Vacío = sin estadísticas.
-  estadisticas: "",
+  estadisticas: "estudioimagen",
 };
