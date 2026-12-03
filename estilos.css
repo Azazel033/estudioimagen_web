@@ -52,6 +52,7 @@ h4 { margin: 0 0 6px; font-size: 17px; color: var(--oro); }
 .boton.principal { background: var(--rojo); border-color: var(--rojo2); color: #fff; }
 .boton.principal:hover { background: #a0342a; }
 .boton.desactivado { opacity: .55; pointer-events: none; }
+.boton[hidden] { display: none; }
 
 /* ---------- portada */
 .portada { display: grid; grid-template-columns: 1fr 1.25fr; gap: 44px; align-items: center; padding-top: 56px; }

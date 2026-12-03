@@ -28,11 +28,20 @@
         ? Math.round(bytes / 1024 ** 2) + " MB"
         : Math.max(1, Math.round(bytes / 1024)) + " KB";
 
-  function sinVersion(texto) {
+  // Sin versión publicada no se enseña «Ver todas las versiones»: en GitHub solo habría el código de la web.
+  function sinVersion(texto, conTesters) {
     lista.innerHTML = "";
+    todas.hidden = true;
     const li = document.createElement("li");
     li.className = "nota";
     li.textContent = texto;
+    if (conTesters) {
+      li.append(" ");
+      const a = document.createElement("a");
+      a.href = "#testers";
+      a.textContent = "Apúntate como tester";
+      li.append(a, " y te avisaremos en cuanto esté lista.");
+    }
     lista.appendChild(li);
   }
 
@@ -49,6 +58,7 @@
       const archivos = (v.assets || []).sort((a, b) => orden(a.name) - orden(b.name) || a.name.localeCompare(b.name));
       if (!archivos.length) return sinVersion("Esta versión todavía no tiene archivos. Vuelve a mirar en unos minutos.");
       lista.innerHTML = "";
+      todas.hidden = false;
       archivos.forEach((a) => {
         const li = document.createElement("li");
         const enlace = document.createElement("a");
@@ -68,8 +78,10 @@
         lista.appendChild(li);
       });
     })
-    .catch(() => sinVersion("Todavía no hay ninguna versión publicada, o no se ha podido consultar GitHub. " +
-                            "Prueba con «Ver todas las versiones»."));
+    .catch((estado) =>
+      estado === 404
+        ? sinVersion("Todavía no hay ninguna versión pública para descargar.", true)
+        : sinVersion("No se ha podido consultar la última versión. Vuelve a cargar la página dentro de un rato."));
 
   // ---------------------------------------------------------- visor de capturas
   const visor = document.querySelector(".visor");
