@@ -70,4 +70,54 @@
     })
     .catch(() => sinVersion("Todavía no hay ninguna versión publicada, o no se ha podido consultar GitHub. " +
                             "Prueba con «Ver todas las versiones»."));
+
+  // ---------------------------------------------------------- visor de capturas
+  const visor = document.querySelector(".visor");
+  const fotos = [...document.querySelectorAll(".capturas .js-ampliar")];
+  let actual = 0;
+  function mostrar(i) {
+    actual = (i + fotos.length) % fotos.length;
+    const a = fotos[actual];
+    visor.querySelector("img").src = a.getAttribute("href");
+    visor.querySelector("img").alt = a.querySelector("img").alt;
+    visor.querySelector("figcaption").textContent = a.dataset.pie || "";
+  }
+  function abrir(a) {
+    const i = fotos.findIndex((f) => f.getAttribute("href") === a.getAttribute("href"));
+    mostrar(i < 0 ? 0 : i);
+    visor.hidden = false;
+    document.body.style.overflow = "hidden";
+    visor.querySelector(".visor-cerrar").focus();
+  }
+  function cerrar() {
+    visor.hidden = true;
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll(".js-ampliar").forEach((a) =>
+    a.addEventListener("click", (e) => { e.preventDefault(); abrir(a); }));
+  visor.querySelector(".visor-cerrar").addEventListener("click", cerrar);
+  visor.querySelector(".anterior").addEventListener("click", () => mostrar(actual - 1));
+  visor.querySelector(".siguiente").addEventListener("click", () => mostrar(actual + 1));
+  visor.addEventListener("click", (e) => { if (e.target === visor || e.target.tagName === "IMG") cerrar(); });
+  document.addEventListener("keydown", (e) => {
+    if (visor.hidden) return;
+    if (e.key === "Escape") cerrar();
+    else if (e.key === "ArrowLeft") mostrar(actual - 1);
+    else if (e.key === "ArrowRight") mostrar(actual + 1);
+  });
+
+  // ---------------------------------------------------------- estadísticas anónimas (GoatCounter)
+  if (C.estadisticas) {
+    const gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.dataset.goatcounter = `https://${C.estadisticas}.goatcounter.com/count`;
+    document.head.appendChild(gc);
+    // cuenta también las descargas (clic en cada archivo) como eventos
+    lista.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (a && window.goatcounter && window.goatcounter.count)
+        window.goatcounter.count({ path: "descarga: " + a.firstChild.textContent, event: true });
+    });
+  }
 })();

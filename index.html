@@ -40,7 +40,7 @@
       <p class="nota">Windows 10 y 11 de 64 bits · Rápido con tarjeta NVIDIA, también funciona sin ella</p>
     </div>
     <figure class="portada-imagen">
-      <img src="img/captura-ampliar.webp" alt="Ventana de Estudio Imagen con el panel Ampliar" width="1440" height="860">
+      <a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Ventana de Estudio Imagen con el panel Ampliar" width="1440" height="860"></a>
     </figure>
   </section>
 
@@ -90,9 +90,9 @@
   <section id="capturas">
     <h2>Capturas</h2>
     <div class="capturas">
-      <figure><a href="img/captura-ampliar.webp" target="_blank"><img src="img/captura-ampliar.webp" alt="Panel Ampliar" loading="lazy" width="1440" height="860"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
-      <figure><a href="img/captura-colores.webp" target="_blank"><img src="img/captura-colores.webp" alt="Panel Colores con paleta y pixel art" loading="lazy" width="1440" height="860"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
-      <figure><a href="img/captura-pantallas.webp" target="_blank"><img src="img/captura-pantallas.webp" alt="Panel Fondos de pantalla" loading="lazy" width="1440" height="860"></a><figcaption>Fondos de pantalla para todos tus dispositivos</figcaption></figure>
+      <figure><a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Panel Ampliar" loading="lazy" width="1440" height="860"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
+      <figure><a href="img/captura-colores.webp" class="js-ampliar" data-pie="Paletas y pixel art con vista previa en directo"><img src="img/captura-colores.webp" alt="Panel Colores con paleta y pixel art" loading="lazy" width="1440" height="860"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
+      <figure><a href="img/captura-pantallas.webp" class="js-ampliar" data-pie="Fondos de pantalla para todos tus dispositivos"><img src="img/captura-pantallas.webp" alt="Panel Fondos de pantalla" loading="lazy" width="1440" height="860"></a><figcaption>Fondos de pantalla para todos tus dispositivos</figcaption></figure>
     </div>
   </section>
 
@@ -187,6 +187,14 @@
     van con el programa (<code>LICENCIAS_TERCEROS.txt</code>) y con cada versión publicada.</p>
   <p class="nota">Los modelos de IA son de sus autores (Real-ESRGAN, LaMa, ISNet, GFPGAN, DDColor) y se descargan desde sus publicaciones oficiales.</p>
 </footer>
+
+<!-- Visor de capturas: se abre al pulsar una captura -->
+<div class="visor" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <button class="visor-cerrar" aria-label="Cerrar">✕</button>
+  <button class="visor-flecha anterior" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="visor-flecha siguiente" aria-label="Siguiente">›</button>
+</div>
 
 <script src="config.js"></script>
 <script src="app.js"></script>

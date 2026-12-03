@@ -10,4 +10,8 @@ window.CONFIG = {
   // Correo de contacto para el aviso legal y la privacidad (derechos sobre los datos del formulario).
   // Mientras esté vacío, la página de aviso legal dice «pendiente de publicar».
   contacto: "",
+
+  // Código de GoatCounter para contar visitas de forma anónima (sin cookies). Si la cuenta es
+  // https://estudioimagen.goatcounter.com, el código es "estudioimagen". Vacío = sin estadísticas.
+  estadisticas: "",
 };
