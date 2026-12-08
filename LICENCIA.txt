@@ -1,27 +1,36 @@
 ﻿ESTUDIO IMAGEN — LICENCIA DE USO
 ================================
 
-Copyright (c) 2026 Daniel. Todos los derechos reservados.
+Copyright (c) 2026 Daniel Caballero Wawoe. Todos los derechos reservados.
 
 Estudio Imagen («el programa») es propiedad de su autor. Al instalarlo o usarlo
 aceptas estas condiciones.
 
-1. QUÉ PUEDES HACER
+1. TITULARIDAD
+   El autor es el titular de todos los derechos de propiedad intelectual e
+   industrial del programa, incluidos su código, diseño, interfaz y
+   documentación. Esta licencia solo te da permiso para usarlo en las
+   condiciones siguientes; no te transmite ninguno de esos derechos.
+
+2. QUÉ PUEDES HACER
    - Descargar, instalar y usar el programa gratis, para uso personal o
      profesional, en los ordenadores que quieras.
    - Las imágenes que crees o edites con el programa son tuyas.
    - Recomendar el programa enlazando a su web oficial:
      https://azazel033.github.io/estudioimagen_web/
 
-2. QUÉ NO PUEDES HACER
+3. QUÉ NO PUEDES HACER
    - Copiar, redistribuir, subir a otras webs, vender o alquilar el programa o
      su instalador. Para compartirlo, enlaza a la web oficial.
    - Modificar el programa, crear obras derivadas de él o quitar sus avisos de
      autoría y de licencia.
-   - Descompilar o hacer ingeniería inversa del programa, salvo en lo que la
-     ley lo permita expresamente y salvo lo indicado en el punto 3.
+   - Descompilar, hacer ingeniería inversa o intentar obtener el código fuente
+     del programa, excepto en la medida en que la ley aplicable lo permita
+     expresamente o sea estrictamente necesario para que ejerzas tus derechos
+     sobre las librerías de terceros con licencia de software libre (como la
+     LGPL) que se incluyen con el programa (ver el punto 4).
 
-3. COMPONENTES DE TERCEROS
+4. COMPONENTES DE TERCEROS
    El programa incluye librerías de terceros (por ejemplo Python, Qt/PySide6,
    PyTorch, OpenCV, ONNX Runtime y las librerías de NVIDIA) que se rigen por sus
    propias licencias. Su lista y sus textos están en LICENCIAS_TERCEROS.txt, en
@@ -29,22 +38,42 @@ aceptas estas condiciones.
    licencias te dan. En particular, las librerías de Qt (LGPL) van como archivos
    aparte en la carpeta del programa y puedes sustituirlas por otra versión
    compatible; para ello se permite la ingeniería inversa necesaria para depurar
-   esas modificaciones.
+   esas modificaciones. Las librerías de NVIDIA (CUDA y cuDNN) se rigen por los
+   acuerdos de licencia de NVIDIA: no se pueden modificar, descompilar ni usar
+   por separado del programa.
 
-4. MODELOS DE INTELIGENCIA ARTIFICIAL
+5. MODELOS DE INTELIGENCIA ARTIFICIAL
    Los modelos de IA no forman parte del programa: se descargan desde las
    publicaciones oficiales de sus autores la primera vez que se usa cada
    función, y se rigen por sus propias licencias.
 
-5. VERSIÓN DE PRUEBA Y SIN GARANTÍA
-   El programa está en fase de pruebas y se ofrece «tal cual», sin garantías de
-   ningún tipo. Haz copia de tus imágenes importantes antes de editarlas.
+6. PRIVACIDAD
+   El programa funciona en tu ordenador. No envía tus imágenes a ningún sitio
+   ni recoge ni envía datos de uso. Solo se conecta a internet para descargar
+   los modelos de IA. Los errores se apuntan en un registro que se queda en tu
+   ordenador (carpeta «registro»); el «informe para soporte» solo sale de tu
+   ordenador si tú lo copias y lo envías.
 
-6. RESPONSABILIDAD
+7. ACTUALIZACIONES Y SOPORTE
+   Instalar las versiones nuevas es opcional. Si instalas o usas una versión
+   nueva, aceptas la licencia que la acompañe. El autor no está obligado a
+   ofrecer soporte técnico, mantenimiento ni actualizaciones, aunque atenderá
+   en lo posible los avisos que le lleguen por el formulario de la web.
+
+8. VERSIÓN DE PRUEBA Y SIN GARANTÍA
+   El programa es gratuito, está en fase de pruebas y se ofrece «tal cual»,
+   sin garantías de ningún tipo. Haz copia de tus imágenes importantes antes
+   de editarlas.
+
+9. RESPONSABILIDAD
    En la medida en que la ley lo permita, el autor no responde de los daños o
    pérdidas que pueda causar el uso del programa.
 
-7. LEY APLICABLE
+10. FIN DE LA LICENCIA
+   Esta licencia se extingue automáticamente si incumples gravemente sus
+   condiciones. En ese caso debes dejar de usar el programa y desinstalarlo.
+
+11. LEY APLICABLE
    Esta licencia se rige por la ley española.
 
 Si tienes dudas sobre esta licencia, escribe desde el formulario de contacto de
