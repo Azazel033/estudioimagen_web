@@ -105,6 +105,8 @@ h4 { margin: 0 0 6px; font-size: 17px; color: var(--oro); }
   border-radius: 6px; font-size: 14.5px; }
 pre { background: var(--fondo2); border: 1px solid var(--borde); border-radius: 6px; padding: 10px 14px; overflow-x: auto; }
 pre code { border: none; padding: 0; background: none; }
+.contador[hidden] { display: none; }
+.contador { margin-top: -6px; }
 .otros-archivos { margin: 16px 0 4px; }
 .otros-archivos[hidden] { display: none; }
 .otros-archivos .archivos { margin: 10px 0 0; }

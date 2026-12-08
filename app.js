@@ -114,6 +114,22 @@
         ? sinVersion("Todavía no hay ninguna versión pública para descargar.", true)
         : sinVersion("No se ha podido consultar la última versión. Vuelve a cargar la página dentro de un rato."));
 
+  // ---------------------------------------------------------- contador de descargas
+  // GitHub cuenta cuántas veces se ha descargado cada archivo publicado. Se suman los instaladores
+  // (.exe) de todas las versiones; las piezas .bin de versiones antiguas no, para no contar doble.
+  fetch(`https://api.github.com/repos/${C.repo}/releases?per_page=100`, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((versiones) => {
+      const total = versiones.filter((v) => !v.draft)
+        .flatMap((v) => v.assets || []).filter((a) => a.name.endsWith(".exe"))
+        .reduce((suma, a) => suma + (a.download_count || 0), 0);
+      if (total < 1) return;
+      const e = document.querySelector(".js-descargas");
+      e.textContent = `Descargado ${total.toLocaleString("es-ES")} ${total === 1 ? "vez" : "veces"}`;
+      e.hidden = false;
+    })
+    .catch(() => {});   // sin contador si GitHub no responde: no es importante
+
   // ---------------------------------------------------------- visor de capturas
   const visor = document.querySelector(".visor");
   const fotos = [...document.querySelectorAll(".capturas .js-ampliar")];
