@@ -34,7 +34,7 @@
         colorea fotos en blanco y negro y crea fondos de pantalla para todos tus dispositivos.
         Sin suscripciones y sin subir tus fotos a ningún sitio.</p>
       <div class="botones">
-        <a class="boton principal" href="#descargar">Descargar para Windows</a>
+        <a class="boton principal js-descargar" href="#descargar">Descargar para Windows</a>
         <a class="boton" href="#testers">Quiero ser tester</a>
       </div>
       <p class="nota">Windows 10 y 11 de 64 bits · Rápido con tarjeta NVIDIA, también funciona sin ella</p>
@@ -103,17 +103,18 @@
       <div class="caja-descarga">
         <h3>Estudio Imagen <span class="js-version"></span> para Windows</h3>
         <p class="js-fecha nota"></p>
-        <p>Descarga <strong>todos los archivos</strong> y guárdalos juntos en la misma carpeta: el instalador
-          necesita sus piezas <code>.bin</code>.</p>
         <ul class="js-archivos archivos"><li class="nota">Buscando la última versión…</li></ul>
-        <a class="boton js-todas" href="#" hidden>Ver todas las versiones</a>
+        <a class="boton js-todas" href="#" hidden>Ver versiones</a>
+        <details class="js-otros otros-archivos" hidden><summary>Otros archivos de esta versión</summary>
+          <p class="nota">Instrucciones, licencias y la lista de huellas. No hacen falta para instalar.</p>
+          <ul class="js-otros-lista archivos"></ul></details>
         <p class="aviso">Descarga Estudio Imagen <strong>solo desde esta página</strong>. No lo descargues de otras
           webs: podrían ofrecer copias modificadas.</p>
       </div>
       <div class="pasos">
         <h3>Cómo instalarlo</h3>
         <ol>
-          <li>Haz doble clic en <code>EstudioImagen-…-Setup.exe</code>.</li>
+          <li>Haz doble clic en <code>EstudioImagen-Setup.exe</code>.</li>
           <li>Windows puede avisar <em>«Windows protegió su PC»</em> porque el instalador todavía no está firmado.
             Pulsa <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</li>
           <li>Elige la carpeta y si quieres acceso directo en el escritorio. No hace falta ser administrador.</li>
@@ -127,9 +128,9 @@
           <li>Internet solo para descargar los modelos de IA la primera vez.</li>
         </ul>
         <h3>Comprobar la descarga</h3>
-        <p>Cada archivo tiene una huella (SHA-256) que aparece bajo su botón y en <code>SHA256SUMS.txt</code>.
+        <p>El instalador tiene una huella (SHA-256) que aparece bajo su botón y en <code>SHA256SUMS.txt</code>.
           Para comprobar que tu descarga es la original, abre PowerShell en la carpeta de descargas y escribe:</p>
-        <pre><code>Get-FileHash .\EstudioImagen-v11-Setup.exe</code></pre>
+        <pre><code>Get-FileHash .\EstudioImagen-Setup.exe</code></pre>
         <p>Si el resultado no coincide con la huella publicada, no lo instales.</p>
         <p class="nota">Para actualizar, instala la versión nueva encima: conserva los modelos descargados.
           Para desinstalar: Configuración de Windows → Aplicaciones → Estudio Imagen.</p>
@@ -172,8 +173,6 @@
       <p>Casi todo son las librerías de NVIDIA (CUDA) que hacen que la IA vaya rápida en la gráfica. Estamos trabajando para reducirlo.</p></details>
     <details><summary>Windows dice que el programa no es seguro</summary>
       <p>Es el aviso habitual de Windows con programas nuevos que todavía no tienen firma digital. Pulsa «Más información» y «Ejecutar de todas formas».</p></details>
-    <details><summary>El instalador pide «el disco siguiente»</summary>
-      <p>Falta alguna pieza <code>.bin</code>. Descarga todos los archivos de la versión y ponlos en la misma carpeta que el <code>Setup.exe</code>.</p></details>
     <details><summary>¿Es gratis? ¿Lo puedo compartir?</summary>
       <p>Sí, es gratis, para uso personal o profesional, y las imágenes que crees son tuyas. Para compartirlo,
         comparte el enlace de esta web: el programa no se puede subir a otras páginas ni modificar.

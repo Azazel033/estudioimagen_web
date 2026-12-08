@@ -17,8 +17,13 @@
   });
 
   // ---------------------------------------------------------- descarga
+  // La última versión publicada trae un único instalador (EstudioImagen-Setup.exe): el botón de la
+  // portada lo descarga directamente con un clic. «Ver versiones» lleva a la página de GitHub con todas.
   const lista = document.querySelector(".js-archivos");
   const todas = document.querySelector(".js-todas");
+  const otros = document.querySelector(".js-otros");
+  const otrosLista = document.querySelector(".js-otros-lista");
+  const botonPortada = document.querySelector(".js-descargar");
   todas.href = paginaVersiones;
 
   const tamano = (bytes) =>
@@ -28,10 +33,11 @@
         ? Math.round(bytes / 1024 ** 2) + " MB"
         : Math.max(1, Math.round(bytes / 1024)) + " KB";
 
-  // Sin versión publicada no se enseña «Ver todas las versiones»: en GitHub solo habría el código de la web.
+  // Sin versión publicada no se enseña «Ver versiones»: en GitHub solo habría el código de la web.
   function sinVersion(texto, conTesters) {
     lista.innerHTML = "";
     todas.hidden = true;
+    otros.hidden = true;
     const li = document.createElement("li");
     li.className = "nota";
     li.textContent = texto;
@@ -45,6 +51,26 @@
     lista.appendChild(li);
   }
 
+  // Un botón por archivo: nombre y tamaño, y debajo su huella SHA-256 (la calcula GitHub)
+  function botonArchivo(a, principal) {
+    const li = document.createElement("li");
+    const enlace = document.createElement("a");
+    enlace.className = "boton" + (principal ? " principal" : "");
+    enlace.href = a.browser_download_url;
+    enlace.dataset.archivo = a.name;
+    enlace.innerHTML = `<span></span><span class="tam">${tamano(a.size)}</span>`;
+    enlace.firstChild.textContent = (principal ? "Descargar " : "") + a.name;
+    li.appendChild(enlace);
+    if (a.digest && a.digest.startsWith("sha256:") && !a.name.endsWith(".txt")) {
+      const h = document.createElement("span");
+      h.className = "huella";
+      h.title = "Huella SHA-256 (para comprobar la descarga)";
+      h.textContent = "SHA-256: " + a.digest.slice(7);
+      li.appendChild(h);
+    }
+    return li;
+  }
+
   fetch(`https://api.github.com/repos/${C.repo}/releases/latest`, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((v) => {
@@ -53,30 +79,35 @@
       const fecha = new Date(v.published_at);
       document.querySelector(".js-fecha").textContent =
         "Publicada el " + fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
-      // primero el .exe, luego las piezas .bin en orden, y al final el resto (instrucciones)
-      const orden = (n) => (n.endsWith(".exe") ? 0 : n.endsWith(".bin") ? 1 : 2);
-      const archivos = (v.assets || []).sort((a, b) => orden(a.name) - orden(b.name) || a.name.localeCompare(b.name));
-      if (!archivos.length) return sinVersion("Esta versión todavía no tiene archivos. Vuelve a mirar en unos minutos.");
+      const archivos = (v.assets || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+      // El instalador (.exe) y, en versiones antiguas, sus piezas .bin; el resto va a «Otros archivos»
+      const instalador = archivos.filter((a) => a.name.endsWith(".exe") || a.name.endsWith(".bin"))
+        .sort((a, b) => (b.name.endsWith(".exe") - a.name.endsWith(".exe")));
+      const resto = archivos.filter((a) => !instalador.includes(a));
+      if (!instalador.length) return sinVersion("Esta versión todavía no tiene archivos. Vuelve a mirar en unos minutos.");
       lista.innerHTML = "";
       todas.hidden = false;
-      archivos.forEach((a) => {
+      instalador.forEach((a, i) => lista.appendChild(botonArchivo(a, i === 0)));
+      const conPiezas = instalador.length > 1;
+      if (conPiezas) {
         const li = document.createElement("li");
-        const enlace = document.createElement("a");
-        enlace.className = "boton" + (a.name.endsWith(".exe") ? " principal" : "");
-        enlace.href = a.browser_download_url;
-        enlace.innerHTML = `<span></span><span class="tam">${tamano(a.size)}</span>`;
-        enlace.firstChild.textContent = a.name;
-        li.appendChild(enlace);
-        // huella SHA-256 que calcula GitHub para cada archivo publicado
-        if (a.digest && a.digest.startsWith("sha256:") && !a.name.endsWith(".txt")) {
-          const h = document.createElement("span");
-          h.className = "huella";
-          h.title = "Huella SHA-256 (para comprobar la descarga)";
-          h.textContent = "SHA-256: " + a.digest.slice(7);
-          li.appendChild(h);
-        }
+        li.className = "nota";
+        li.textContent = "Descarga todos estos archivos y guárdalos juntos en la misma carpeta: el instalador necesita sus piezas .bin.";
         lista.appendChild(li);
-      });
+      }
+      otrosLista.innerHTML = "";
+      resto.forEach((a) => otrosLista.appendChild(botonArchivo(a, false)));
+      otros.hidden = !resto.length;
+      // Portada: descarga directa si el instalador es un único archivo
+      if (!conPiezas && botonPortada) {
+        botonPortada.href = instalador[0].browser_download_url;
+        botonPortada.dataset.archivo = instalador[0].name;
+        botonPortada.textContent = `Descargar para Windows · ${tamano(instalador[0].size)}`;
+        botonPortada.title = `${instalador[0].name} (${version ? version[0] : "última versión"})`;
+        // la descarga empieza sola; además se baja a «Cómo instalarlo»
+        botonPortada.addEventListener("click", () =>
+          setTimeout(() => document.getElementById("descargar").scrollIntoView({ behavior: "smooth" }), 300));
+      }
     })
     .catch((estado) =>
       estado === 404
@@ -125,11 +156,11 @@
     gc.src = "https://gc.zgo.at/count.js";
     gc.dataset.goatcounter = `https://${C.estadisticas}.goatcounter.com/count`;
     document.head.appendChild(gc);
-    // cuenta también las descargas (clic en cada archivo) como eventos
-    lista.addEventListener("click", (e) => {
-      const a = e.target.closest("a");
+    // cuenta también las descargas (clic en cada archivo, también en el botón de la portada) como eventos
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-archivo]");
       if (a && window.goatcounter && window.goatcounter.count)
-        window.goatcounter.count({ path: "descarga: " + a.firstChild.textContent, event: true });
+        window.goatcounter.count({ path: "descarga: " + a.dataset.archivo, event: true });
     });
   }
 })();
