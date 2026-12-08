@@ -111,6 +111,8 @@ pre code { border: none; padding: 0; background: none; }
 .otros-archivos[hidden] { display: none; }
 .otros-archivos .archivos { margin: 10px 0 0; }
 .otros-archivos .archivos a.boton { padding-top: 8px; padding-bottom: 8px; font-size: 14px; }
+.huella-grande code { word-break: break-all; white-space: pre-wrap; }
+[hidden].js-huella-bloque { display: none; }
 .huella { display: block; margin: 4px 2px 0; font: 12px/1.4 Consolas, monospace; color: var(--tenue); word-break: break-all; }
 
 /* ---------- preguntas */

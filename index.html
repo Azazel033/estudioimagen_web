@@ -129,10 +129,13 @@
           <li>Internet solo para descargar los modelos de IA la primera vez.</li>
         </ul>
         <h3>Comprobar la descarga</h3>
-        <p>El instalador tiene una huella (SHA-256) que aparece bajo su botón y en <code>SHA256SUMS.txt</code>.
-          Para comprobar que tu descarga es la original, abre PowerShell en la carpeta de descargas y escribe:</p>
+        <p>Es opcional. Para comprobar que tu descarga es la original y no se ha modificado, abre PowerShell en la
+          carpeta de descargas y escribe:</p>
         <pre><code>Get-FileHash .\EstudioImagen-Setup.exe</code></pre>
-        <p>Si el resultado no coincide con la huella publicada, no lo instales.</p>
+        <p class="js-huella-bloque" hidden>Debe salir esta huella (SHA-256) del instalador de esta versión:</p>
+        <pre class="js-huella-bloque huella-grande" hidden><code class="js-huella"></code></pre>
+        <p>Si no coincide, no lo instales. La lista de huellas de todos los archivos está también en
+          <code>SHA256SUMS.txt</code> («Otros archivos de esta versión»).</p>
         <p class="nota">Para actualizar, instala la versión nueva encima: conserva los modelos descargados.
           Para desinstalar: Configuración de Windows → Aplicaciones → Estudio Imagen.</p>
       </div>

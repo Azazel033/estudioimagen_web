@@ -51,8 +51,9 @@
     lista.appendChild(li);
   }
 
-  // Un botón por archivo: nombre y tamaño, y debajo su huella SHA-256 (la calcula GitHub)
-  function botonArchivo(a, principal) {
+  // Un botón por archivo: nombre y tamaño. La huella SHA-256 (la calcula GitHub) va solo bajo las piezas
+  // .bin de versiones antiguas; la del instalador se muestra en «Comprobar la descarga».
+  function botonArchivo(a, principal, conHuella) {
     const li = document.createElement("li");
     const enlace = document.createElement("a");
     enlace.className = "boton" + (principal ? " principal" : "");
@@ -61,7 +62,7 @@
     enlace.innerHTML = `<span></span><span class="tam">${tamano(a.size)}</span>`;
     enlace.firstChild.textContent = (principal ? "Descargar " : "") + a.name;
     li.appendChild(enlace);
-    if (a.digest && a.digest.startsWith("sha256:") && !a.name.endsWith(".txt")) {
+    if (conHuella && a.digest && a.digest.startsWith("sha256:") && !a.name.endsWith(".txt")) {
       const h = document.createElement("span");
       h.className = "huella";
       h.title = "Huella SHA-256 (para comprobar la descarga)";
@@ -87,8 +88,12 @@
       if (!instalador.length) return sinVersion("Esta versión todavía no tiene archivos. Vuelve a mirar en unos minutos.");
       lista.innerHTML = "";
       todas.hidden = false;
-      instalador.forEach((a, i) => lista.appendChild(botonArchivo(a, i === 0)));
       const conPiezas = instalador.length > 1;
+      instalador.forEach((a, i) => lista.appendChild(botonArchivo(a, i === 0, conPiezas)));
+      if (!conPiezas && instalador[0].digest && instalador[0].digest.startsWith("sha256:")) {
+        document.querySelector(".js-huella").textContent = instalador[0].digest.slice(7).toUpperCase();
+        document.querySelectorAll(".js-huella-bloque").forEach((e) => (e.hidden = false));
+      }
       if (conPiezas) {
         const li = document.createElement("li");
         li.className = "nota";
