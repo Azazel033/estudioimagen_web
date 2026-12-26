@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Estudio Imagen — editor de imágenes con IA para Windows</title>
-  <meta name="description" content="Editor de imágenes para Windows con IA local: amplía, quita fondos, restaura caras, colorea fotos antiguas y crea fondos de pantalla. Todo en tu PC, sin subir tus fotos a internet.">
+  <title>Estudio Imagen — editor de imágenes con IA para Windows y Linux</title>
+  <meta name="description" content="Editor de imágenes para Windows y Linux con IA local: amplía, quita fondos, restaura caras, colorea fotos antiguas y crea fondos de pantalla. Todo en tu PC, sin subir tus fotos a internet.">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <meta property="og:title" content="Estudio Imagen">
   <meta property="og:description" content="Editor de imágenes con IA que funciona en tu propio PC.">
@@ -37,7 +37,8 @@
         <a class="boton principal js-descargar" href="#descargar">Descargar para Windows</a>
         <a class="boton" href="#testers">Quiero ser tester</a>
       </div>
-      <p class="nota">Windows 10 y 11 de 64 bits · Rápido con tarjeta NVIDIA, también funciona sin ella</p>
+      <p class="nota js-otro-sistema" hidden><a href="#descargar"></a></p>
+      <p class="nota">Windows 10 y 11, Ubuntu, Linux Mint y Debian (64 bits) · Rápido con tarjeta NVIDIA, también funciona sin ella</p>
     </div>
     <figure class="portada-imagen">
       <a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Ventana de Estudio Imagen con el panel Ampliar" width="1440" height="860"></a>
@@ -82,7 +83,7 @@
         <article><h4>Por lotes</h4><p>Aplica varios pasos a todas las imágenes de una carpeta de una sola vez.</p></article>
       </div>
     </div>
-    <p class="extra">Y además: deshacer y rehacer, comparar antes y después, girar y voltear, poner como fondo de Windows
+    <p class="extra">Y además: deshacer y rehacer, comparar antes y después, girar y voltear, poner como fondo de escritorio
       y un indicador de la memoria de la gráfica.</p>
   </section>
 
@@ -101,7 +102,7 @@
     <h2>Descargar</h2>
     <div class="descarga">
       <div class="caja-descarga">
-        <h3>Estudio Imagen <span class="js-version"></span> para Windows</h3>
+        <h3>Estudio Imagen <span class="js-version"></span></h3>
         <p class="js-fecha nota"></p>
         <p class="js-descargas nota contador" hidden></p>
         <ul class="js-archivos archivos"><li class="nota">Buscando la última versión…</li></ul>
@@ -113,6 +114,11 @@
           webs: podrían ofrecer copias modificadas.</p>
       </div>
       <div class="pasos">
+        <div class="sistemas js-sistemas" role="group" aria-label="Instrucciones para" hidden>
+          <button type="button" data-sistema="windows" aria-pressed="true">Windows</button>
+          <button type="button" data-sistema="linux" aria-pressed="false">Linux</button>
+        </div>
+        <div class="js-instrucciones" data-sistema="windows">
         <h3>Cómo instalarlo</h3>
         <ol>
           <li>Haz doble clic en <code>EstudioImagen-Setup.exe</code>.</li>
@@ -138,6 +144,34 @@
           <code>SHA256SUMS.txt</code> («Otros archivos de esta versión»).</p>
         <p class="nota">Para actualizar, instala la versión nueva encima: conserva los modelos descargados.
           Para desinstalar: Configuración de Windows → Aplicaciones → Estudio Imagen.</p>
+        </div>
+        <div class="js-instrucciones" data-sistema="linux" hidden>
+        <h3>Cómo instalarlo</h3>
+        <ol>
+          <li>Haz doble clic en <code>EstudioImagen-Linux.deb</code> y pulsa <strong>Instalar</strong>. Te pedirá tu contraseña y tardará unos minutos.</li>
+          <li>Si no se abre, usa la terminal en la carpeta de descargas:
+            <pre><code>sudo apt install ./EstudioImagen-Linux.deb</code></pre></li>
+          <li>Busca <strong>Estudio Imagen</strong> en el menú de aplicaciones. La primera vez te pedirá aceptar la licencia.</li>
+          <li>La primera vez que uses cada función de IA se descarga su modelo (de 5 a 540 MB).</li>
+        </ol>
+        <h3>Requisitos</h3>
+        <ul>
+          <li>Ubuntu 22.04, Linux Mint 21, Debian 12 o versiones posteriores, de 64 bits (Intel o AMD).</li>
+          <li>Unos 7 GB libres para instalarlo (ocupa unos 4,5 GB), más el espacio de los modelos que uses.</li>
+          <li>Recomendado: tarjeta gráfica NVIDIA con su controlador oficial. Sin ella, la IA usa el procesador y va más lenta.</li>
+          <li>Internet solo para descargar los modelos de IA la primera vez.</li>
+        </ul>
+        <h3>Comprobar la descarga</h3>
+        <p>Es opcional. Para comprobar que tu descarga es la original y no se ha modificado, abre una terminal en la
+          carpeta de descargas y escribe:</p>
+        <pre><code>sha256sum EstudioImagen-Linux.deb</code></pre>
+        <p class="js-huella-bloque-linux" hidden>Debe salir esta huella (SHA-256) del instalador de esta versión:</p>
+        <pre class="js-huella-bloque-linux huella-grande" hidden><code class="js-huella-linux"></code></pre>
+        <p>Si no coincide, no lo instales.</p>
+        <p class="nota">Para actualizar, instala la versión nueva encima: conserva los modelos descargados.
+          Para desinstalar: <code>sudo apt remove estudio-imagen</code>. Los modelos se quedan en tu carpeta personal,
+          en <code>.local/share/EstudioImagen</code>; bórrala si no los quieres.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -173,6 +207,9 @@
       <p>No. Toda la IA se ejecuta en tu ordenador. Solo se conecta a internet para descargar los modelos de IA la primera vez que usas cada función.</p></details>
     <details><summary>¿Necesito una tarjeta gráfica NVIDIA?</summary>
       <p>No es obligatoria. Con NVIDIA la IA es mucho más rápida; sin ella usa el procesador y funciona igual, pero tarda más. El resto de funciones van igual de rápido en cualquier PC.</p></details>
+    <details><summary>¿Funciona en Linux?</summary>
+      <p>Sí, en Ubuntu, Linux Mint, Debian y distribuciones derivadas de ellas, con el paquete <code>.deb</code>. Tiene las mismas funciones que en Windows.
+        Por ahora no hay paquete para Fedora, openSUSE o Arch.</p></details>
     <details><summary>¿Por qué ocupa tanto?</summary>
       <p>Casi todo son las librerías de NVIDIA (CUDA) que hacen que la IA vaya rápida en la gráfica. Estamos trabajando para reducirlo.</p></details>
     <details><summary>Windows dice que el programa no es seguro</summary>

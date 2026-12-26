@@ -115,6 +115,15 @@ pre code { border: none; padding: 0; background: none; }
 [hidden].js-huella-bloque { display: none; }
 .huella { display: block; margin: 4px 2px 0; font: 12px/1.4 Consolas, monospace; color: var(--tenue); word-break: break-all; }
 
+/* Windows / Linux en las instrucciones */
+.sistemas { display: flex; gap: 8px; margin-bottom: 20px; }
+.sistemas[hidden] { display: none; }
+.sistemas button { padding: 8px 18px; border-radius: 8px; border: 1px solid #5a4030; background: #3a2a22; color: var(--texto);
+  font: inherit; font-weight: 600; cursor: pointer; }
+.sistemas button:hover { background: #4a3428; }
+.sistemas button[aria-pressed="true"] { border-color: var(--oro); color: var(--oro); }
+.pasos h3:first-child { margin-top: 0; }
+
 /* ---------- preguntas */
 details { background: var(--fondo2); border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 10px; padding: 12px 18px; }
 summary { cursor: pointer; font-weight: 600; }
