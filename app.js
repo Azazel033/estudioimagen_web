@@ -117,7 +117,7 @@
       instalador.forEach((a, i) => lista.appendChild(
         botonArchivo(a, i === 0 && !paraLinux, conPiezas, conPiezas ? "" : "Descargar para Windows (.exe)")));
       if (deb) {
-        const li = botonArchivo(deb, paraLinux, false, "Descargar para Linux (.deb)");
+        const li = botonArchivo(deb, paraLinux, false, "Linux, experimental (.deb)");
         if (paraLinux) lista.prepend(li);
         else lista.append(li);
         sistemas.hidden = false;
@@ -148,7 +148,7 @@
         botonPortada.textContent = `Descargar para ${paraLinux ? "Linux" : "Windows"} · ${tamano(elegido.size)}`;
         if (deb) {
           const otro = document.querySelector(".js-otro-sistema");
-          otro.firstChild.textContent = paraLinux ? "También para Windows" : "También para Linux";
+          otro.firstChild.textContent = paraLinux ? "También para Windows" : "También para Linux (experimental)";
           otro.firstChild.addEventListener("click", () => verInstrucciones(paraLinux ? "windows" : "linux"));
           otro.hidden = false;
         }

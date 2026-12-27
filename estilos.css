@@ -146,6 +146,7 @@ pre code { border: none; padding: 0; background: none; }
 .sistemas button:hover { background: #4a3428; }
 .sistemas button[aria-pressed="true"] { border-color: var(--oro); color: var(--oro); }
 .pasos h3:first-child { margin-top: 0; }
+.pasos .js-instrucciones > .aviso { margin: 0 0 20px; }
 
 /* ---------- preguntas */
 details { background: var(--fondo2); border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 10px; padding: 12px 18px; }
