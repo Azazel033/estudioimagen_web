@@ -24,6 +24,51 @@
     mover();   // algunos navegadores recuerdan la posición al volver a la página
   });
 
+  // ---------------------------------------------------------- comparador al 100 %
+  // La imagen se desplaza dentro de la ventana; la línea se queda fija y se mueve con la barra de abajo.
+  const lupa = document.querySelector(".lupa");
+  const marco = lupa.querySelector(".lupa-marco");
+  const zona = lupa.querySelector(".lupa-zona");
+  const lienzo = lupa.querySelector(".lupa-lienzo");
+  const barra = lupa.querySelector("input");
+  let medidas = [0, 0];
+  function partir() {
+    const m = marco.getBoundingClientRect();
+    const l = lienzo.getBoundingClientRect();
+    const x = m.left + (m.width * barra.value) / 100 - l.left;
+    lienzo.style.setProperty("--x", Math.min(l.width, Math.max(0, x)) + "px");
+    marco.style.setProperty("--x", barra.value + "%");
+  }
+  function poner(zoom, centrar) {
+    // al cambiar de tamaño se conserva lo que se está mirando; al abrir, el centro de la imagen
+    const cx = centrar ? 0.5 : (zona.scrollLeft + zona.clientWidth / 2) / zona.scrollWidth;
+    const cy = centrar ? 0.5 : (zona.scrollTop + zona.clientHeight / 2) / zona.scrollHeight;
+    lienzo.style.width = medidas[0] * zoom + "px";
+    lienzo.style.height = medidas[1] * zoom + "px";
+    zona.scrollLeft = cx * zona.scrollWidth - zona.clientWidth / 2;
+    zona.scrollTop = cy * zona.scrollHeight - zona.clientHeight / 2;
+    lupa.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.zoom) === zoom));
+    partir();
+  }
+  document.querySelectorAll(".js-lupa").forEach((b) => b.addEventListener("click", () => {
+    medidas = [Number(b.dataset.ancho), Number(b.dataset.alto)];
+    lupa.querySelector("#lupa-titulo").textContent = b.dataset.titulo;
+    lienzo.querySelector(".antes").src = b.dataset.base + "-antes.webp";
+    lienzo.querySelector(".despues").src = b.dataset.base + "-despues.webp";
+    barra.value = 50;
+    lupa.showModal();
+    document.body.style.overflow = "hidden";
+    poner(1, true);
+  }));
+  lupa.addEventListener("click", (e) => {
+    if (e.target === lupa || e.target.closest(".lupa-cerrar")) lupa.close();
+    else if (e.target.dataset.zoom) poner(Number(e.target.dataset.zoom));
+  });
+  lupa.addEventListener("close", () => (document.body.style.overflow = ""));
+  barra.addEventListener("input", partir);
+  zona.addEventListener("scroll", partir);
+  window.addEventListener("resize", () => lupa.open && partir());
+
   // ---------------------------------------------------------- descarga
   // La última versión publicada trae un instalador por sistema (EstudioImagen-Setup.exe y
   // EstudioImagen-Linux.deb): el botón de la portada descarga con un clic el del

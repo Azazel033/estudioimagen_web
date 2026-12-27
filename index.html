@@ -18,7 +18,7 @@
   <nav>
     <a href="#ejemplos">Ejemplos</a>
     <a href="#funciones">Funciones</a>
-    <a href="#capturas">Capturas</a>
+    <a href="#capturas">Vídeo</a>
     <a href="#descargar">Descargar</a>
     <a href="#testers">Testers</a>
     <a href="#preguntas">Preguntas</a>
@@ -50,7 +50,9 @@
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
       <figcaption class="nota">Retrato de 1861-1865 con «Restaurar caras», ampliado x2 y aclarado con «Ajustes».
-        La IA reconstruye los rasgos: el resultado es una aproximación.</figcaption>
+        La IA reconstruye los rasgos: el resultado es una aproximación.
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/ejemplo-caras" data-ancho="672" data-alto="448" data-titulo="Restaurar caras">Ver al 100 %</button>
+        <a href="img/originales/soldado.png" download>Descargar el original</a></span></figcaption>
     </figure>
   </section>
 
@@ -65,7 +67,7 @@
   <!-- ============================================================ ejemplos -->
   <section id="ejemplos">
     <h2>Antes y después</h2>
-    <p class="extra">Arrastra la línea para comparar. Son resultados reales de Estudio Imagen, sin retocar: solo se han recortado para la web.</p>
+    <p class="extra">Arrastra la línea para comparar, o pulsa «Ver al 100 %» para examinar el detalle. Son resultados reales de Estudio Imagen, sin retocar: solo se han recortado para la web.</p>
     <div class="ejemplos">
       <figure>
       <div class="comparador" style="aspect-ratio: 660 / 440">
@@ -75,7 +77,33 @@
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Ampliar.</strong> De 451 × 300 a 1804 × 1200 píxeles. El recorte está al 100 %; el «antes» es la misma ampliación sin IA. <span class="nota">Foto natural, x4 · 2 s</span></figcaption>
+      <figcaption><strong>Ampliar.</strong> El «antes» es la misma ampliación sin IA. <span class="nota">451 × 300 → 1804 × 1200 · Foto natural, x4 · 2 s</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/grande/ampliar" data-ancho="1804" data-alto="1200" data-titulo="Ampliar">Ver al 100 %</button>
+        <a href="img/originales/gato.png" download>Descargar el original</a></span></figcaption>
+      </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 780 / 520">
+        <img src="img/ejemplo-comprimida-despues.webp" alt="La misma foto limpia y ampliada" width="780" height="520" loading="lazy">
+        <img class="antes" src="img/ejemplo-comprimida-antes.webp" alt="Foto de un mapache con cuadros de compresión" width="780" height="520" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Recuperar una foto muy comprimida.</strong> La guardamos a propósito con muy mala calidad (JPG al 15 %) para esta prueba. <span class="nota">390 × 260 → 1560 × 1040 · Foto muy dañada, x4 · 36 s</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/grande/comprimida" data-ancho="1560" data-alto="1040" data-titulo="Recuperar una foto muy comprimida">Ver al 100 %</button>
+        <a href="img/originales/mapache-comprimido.jpg" download>Descargar el original</a></span></figcaption>
+      </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 780 / 520">
+        <img src="img/ejemplo-escritura-despues.webp" alt="Las mismas fórmulas con el trazo definido" width="780" height="520" loading="lazy">
+        <img class="antes" src="img/ejemplo-escritura-antes.webp" alt="Fórmulas escritas a mano en una hoja, borrosas" width="780" height="520" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Aclarar escritura.</strong> El trazo gana nitidez, pero la IA no adivina lo que no se lee en el original. <span class="nota">448 × 172 → 1792 × 688 · Foto muy dañada, x4 · 31 s</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/grande/escritura" data-ancho="1792" data-alto="688" data-titulo="Aclarar escritura">Ver al 100 %</button>
+        <a href="img/originales/escritura.png" download>Descargar el original</a></span></figcaption>
       </figure>
       <figure>
       <div class="comparador" style="aspect-ratio: 512 / 341">
@@ -85,7 +113,9 @@
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Colorear.</strong> Los colores son una interpretación de la IA: pueden no ser los reales. <span class="nota">Alta calidad · 7 s</span></figcaption>
+      <figcaption><strong>Colorear.</strong> Los colores son una interpretación de la IA: pueden no ser los reales. <span class="nota">512 × 512 · Alta calidad · 7 s</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/grande/colorear" data-ancho="512" data-alto="512" data-titulo="Colorear">Ver al 100 %</button>
+        <a href="img/originales/camara.png" download>Descargar el original</a></span></figcaption>
       </figure>
       <figure>
       <div class="comparador" style="aspect-ratio: 600 / 400">
@@ -95,7 +125,9 @@
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Borrar objetos.</strong> Se pinta encima de la cucharilla y la IA rellena el plato, la taza y la madera. <span class="nota">IA (LaMa) · 3 s</span></figcaption>
+      <figcaption><strong>Borrar objetos.</strong> Se pinta encima de la cucharilla y la IA rellena el plato, la taza y la madera. <span class="nota">600 × 400 · IA (LaMa) · 3 s</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/ejemplo-borrar" data-ancho="600" data-alto="400" data-titulo="Borrar objetos">Ver al 100 %</button>
+        <a href="img/originales/taza.png" download>Descargar el original</a></span></figcaption>
       </figure>
       <figure>
       <div class="comparador" style="aspect-ratio: 672 / 448">
@@ -105,7 +137,9 @@
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Quitar fondo.</strong> Los cuadros indican transparencia. Funciona mejor con un sujeto entero y bien separado; con pelo y ramas mezclados puede fallar. <span class="nota">Bordes por defecto · 2 s</span></figcaption>
+      <figcaption><strong>Quitar fondo.</strong> Los cuadros indican transparencia. Funciona mejor con un sujeto entero y bien separado; con pelo y ramas mezclados puede fallar. <span class="nota">672 × 448 · Bordes por defecto · 2 s</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/ejemplo-fondo" data-ancho="672" data-alto="448" data-titulo="Quitar fondo">Ver al 100 %</button>
+        <a href="img/originales/soldado.png" download>Descargar el original</a></span></figcaption>
       </figure>
       <figure>
       <div class="comparador" style="aspect-ratio: 640 / 427">
@@ -115,7 +149,21 @@
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Ajustar luz y color.</strong> Brillo, contraste, temperatura y más, con valores exactos. <span class="nota">Gamma 1,60 y saturación +20 · al momento</span></figcaption>
+      <figcaption><strong>Ajustar luz y color.</strong> Brillo, contraste, temperatura y más, con valores exactos. <span class="nota">640 × 427 · Gamma 1,60 y saturación +20 · al momento</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/ejemplo-ajustes" data-ancho="640" data-alto="427" data-titulo="Ajustar luz y color">Ver al 100 %</button>
+        <a href="img/originales/cohete.jpg" download>Descargar el original</a></span></figcaption>
+      </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 600 / 400">
+        <img src="img/ejemplo-colores-despues.webp" alt="La misma taza convertida en pixel art de 16 colores" width="600" height="400" loading="lazy">
+        <img class="antes" src="img/ejemplo-colores-antes.webp" alt="Taza de café" width="600" height="400" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Colores y pixel art.</strong> Reduce los colores, aplica paletas o cambia un color por otro. <span class="nota">600 × 400 · 16 colores, píxel de 6 px · al momento</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/ejemplo-colores" data-ancho="600" data-alto="400" data-titulo="Colores y pixel art">Ver al 100 %</button>
+        <a href="img/originales/taza.png" download>Descargar el original</a></span></figcaption>
       </figure>
       <figure>
       <div class="comparador" style="aspect-ratio: 750 / 500">
@@ -125,14 +173,16 @@
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Texto y marca de agua.</strong> Con sombra, contorno, giro o repetido en mosaico. <span class="nota">Tamaño 10 % · al momento</span></figcaption>
+      <figcaption><strong>Texto y marca de agua.</strong> Con sombra, contorno, giro o repetido en mosaico. <span class="nota">1000 × 872 · Tamaño 10 % · al momento</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/grande/texto" data-ancho="1000" data-alto="872" data-titulo="Texto y marca de agua">Ver al 100 %</button>
+        <a href="img/originales/galaxias.jpg" download>Descargar el original</a></span></figcaption>
       </figure>
     </div>
     <p class="nota">Tiempos medidos en un ordenador modesto: procesador de 2 núcleos, 8 GB de RAM y sin tarjeta gráfica, con el modelo ya cargado;
       el primer uso tarda unos segundos más. Con una tarjeta NVIDIA va más rápido.</p>
     <p class="nota">Fotos de uso libre: soldado, <a href="https://loc.gov/pictures/item/2013650296/" target="_blank" rel="noopener">Biblioteca del Congreso de EE. UU.</a>;
-      gato, Stéfan van der Walt; taza, Rachel Michetti; hombre con cámara, Lav Varshney; cohete, SpaceX; galaxias, NASA;
-      mapache de las capturas, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.datasets.face.html" target="_blank" rel="noopener">SciPy</a>.</p>
+      gato, Stéfan van der Walt; escritura, dominio público; taza, Rachel Michetti; hombre con cámara, Lav Varshney; cohete, SpaceX; galaxias, NASA;
+      mapache, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.datasets.face.html" target="_blank" rel="noopener">SciPy</a>.</p>
   </section>
 
   <!-- ============================================================ funciones -->
@@ -171,7 +221,14 @@
 
   <!-- ============================================================ capturas -->
   <section id="capturas">
-    <h2>Capturas</h2>
+    <h2>El programa por dentro</h2>
+    <figure class="video">
+      <video controls muted playsinline preload="none" poster="img/video-portada.webp" width="1280" height="720"
+        aria-label="Demostración: abrir una foto antigua, restaurar la cara, comparar y guardar">
+        <source src="video/demo.mp4" type="video/mp4">
+      </video>
+      <figcaption>De la foto original a la restaurada en 43 segundos. Grabado a velocidad real, en Linux y sin tarjeta gráfica. Sin sonido.</figcaption>
+    </figure>
     <div class="capturas">
       <figure><a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Panel Ampliar" loading="lazy" width="1600" height="900"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
       <figure><a href="img/captura-colores.webp" class="js-ampliar" data-pie="Paletas y pixel art con vista previa en directo"><img src="img/captura-colores.webp" alt="Panel Colores con paleta y pixel art" loading="lazy" width="1600" height="900"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
@@ -219,6 +276,7 @@
         <h3>Requisitos</h3>
         <ul>
           <li>Windows 10 u 11 de 64 bits.</li>
+          <li>8 GB de memoria RAM.</li>
           <li>Unos 4,5 GB libres, más el espacio de los modelos que uses.</li>
           <li>Recomendado: tarjeta gráfica NVIDIA. Sin ella, la IA usa el procesador y va más lenta.</li>
           <li>Internet solo para descargar los modelos de IA la primera vez.</li>
@@ -247,6 +305,7 @@
         <h3>Requisitos</h3>
         <ul>
           <li>Ubuntu 22.04, Linux Mint 21, Debian 12 o versiones posteriores, de 64 bits (Intel o AMD).</li>
+          <li>8 GB de memoria RAM.</li>
           <li>Unos 7 GB libres para instalarlo (ocupa unos 5 GB), más el espacio de los modelos que uses.</li>
           <li>Recomendado: tarjeta gráfica NVIDIA con su controlador oficial. Sin ella, la IA usa el procesador y va más lenta.</li>
           <li>Internet solo para descargar los modelos de IA la primera vez.</li>
@@ -328,6 +387,21 @@
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="visor-flecha siguiente" aria-label="Siguiente">›</button>
 </div>
+
+<!-- comparador al 100 %: lo rellena app.js -->
+<dialog class="lupa" aria-labelledby="lupa-titulo">
+  <div class="lupa-barra"><strong id="lupa-titulo"></strong>
+    <span class="lupa-zoom" role="group" aria-label="Tamaño"><button type="button" data-zoom="1">100 %</button><button type="button" data-zoom="2">200 %</button></span>
+    <button type="button" class="lupa-cerrar" aria-label="Cerrar">✕</button></div>
+  <div class="lupa-marco">
+    <div class="lupa-zona" tabindex="0" aria-label="Imagen ampliada: desplázala para ver otras partes">
+      <div class="lupa-lienzo"><img class="despues" alt="Después"><img class="antes" alt="Antes"></div>
+    </div>
+    <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+    <span class="linea" aria-hidden="true"></span>
+  </div>
+  <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparar antes y después">
+</dialog>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
