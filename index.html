@@ -42,14 +42,15 @@
       <p class="nota">Windows 10 y 11, Ubuntu, Linux Mint y Debian (64 bits) · Rápido con tarjeta NVIDIA, también funciona sin ella<br>Abre PNG, JPG, WebP, BMP y TIFF</p>
     </div>
     <figure class="portada-imagen">
-      <div class="comparador" style="aspect-ratio: 512 / 384">
-        <img src="img/ejemplo-colorear-despues.webp" alt="La misma fotografía coloreada con IA" width="512" height="384">
-        <img class="antes" src="img/ejemplo-colorear-antes.webp" alt="Fotografía en blanco y negro de un hombre mirando por una cámara en un parque" width="512" height="384">
+      <div class="comparador" style="aspect-ratio: 672 / 448">
+        <img src="img/ejemplo-caras-despues.webp" alt="El mismo retrato con la cara nítida y más luz" width="672" height="448">
+        <img class="antes" src="img/ejemplo-caras-antes.webp" alt="Retrato de un soldado joven hacia 1861-1865, oscuro y borroso" width="672" height="448">
         <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption class="nota">Coloreada con IA. Los colores son una interpretación: pueden no ser los reales.</figcaption>
+      <figcaption class="nota">Retrato de 1861-1865 con «Restaurar caras», ampliado x2 y aclarado con «Ajustes».
+        La IA reconstruye los rasgos: el resultado es una aproximación.</figcaption>
     </figure>
   </section>
 
@@ -74,32 +75,65 @@
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Ampliar.</strong> De 451 × 300 a 1804 × 1200 píxeles. Este recorte está al 100 %; el «antes» es la misma ampliación sin IA. <span class="nota">Foto natural, x4 · 2 s</span></figcaption>
+      <figcaption><strong>Ampliar.</strong> De 451 × 300 a 1804 × 1200 píxeles. El recorte está al 100 %; el «antes» es la misma ampliación sin IA. <span class="nota">Foto natural, x4 · 2 s</span></figcaption>
       </figure>
       <figure>
-      <div class="comparador" style="aspect-ratio: 600 / 400">
-        <img src="img/ejemplo-borrar-despues.webp" alt="La misma taza sin la cucharilla" width="600" height="400" loading="lazy">
-        <img class="antes" src="img/ejemplo-borrar-antes.webp" alt="Taza de café con una cucharilla en el plato" width="600" height="400" loading="lazy">
+      <div class="comparador" style="aspect-ratio: 512 / 341">
+        <img src="img/ejemplo-colorear-despues.webp" alt="La misma fotografía coloreada con IA" width="512" height="341" loading="lazy">
+        <img class="antes" src="img/ejemplo-colorear-antes.webp" alt="Fotografía en blanco y negro de un hombre mirando por una cámara en un parque" width="512" height="341" loading="lazy">
         <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Borrar objetos.</strong> Se pinta encima de la cucharilla y la IA rellena el plato y la madera. <span class="nota">IA (LaMa) · 3 s</span></figcaption>
+      <figcaption><strong>Colorear.</strong> Los colores son una interpretación de la IA: pueden no ser los reales. <span class="nota">Alta calidad · 7 s</span></figcaption>
       </figure>
       <figure>
-      <div class="comparador" style="aspect-ratio: 600 / 400">
-        <img src="img/ejemplo-fondo-despues.webp" alt="La taza recortada sobre fondo transparente" width="600" height="400" loading="lazy">
-        <img class="antes" src="img/ejemplo-borrar-antes.webp" alt="Taza de café sobre una mesa de madera" width="600" height="400" loading="lazy">
+      <div class="comparador" style="aspect-ratio: 804 / 536">
+        <img src="img/ejemplo-borrar-despues.webp" alt="La misma foto sin el sombrero" width="804" height="536" loading="lazy">
+        <img class="antes" src="img/ejemplo-borrar-antes.webp" alt="Foto antigua de un hombre junto a la rueda de un coche, con un sombrero en el estribo" width="804" height="536" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Borrar objetos.</strong> Se pinta encima del sombrero y la IA rellena el estribo y la carrocería. <span class="nota">IA (LaMa) · 1 s</span></figcaption>
+      </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 672 / 448">
+        <img src="img/ejemplo-fondo-despues.webp" alt="El soldado recortado sobre fondo transparente" width="672" height="448" loading="lazy">
+        <img class="antes" src="img/ejemplo-fondo-antes.webp" alt="Retrato restaurado del soldado, con su fondo y su marco dorado" width="672" height="448" loading="lazy">
         <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
       <figcaption><strong>Quitar fondo.</strong> Los cuadros indican transparencia. Funciona mejor con un sujeto entero y bien separado; con pelo y ramas mezclados puede fallar. <span class="nota">Bordes por defecto · 2 s</span></figcaption>
       </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 640 / 427">
+        <img src="img/ejemplo-ajustes-despues.webp" alt="La misma foto con más luz y color" width="640" height="427" loading="lazy">
+        <img class="antes" src="img/ejemplo-ajustes-antes.webp" alt="Cohete en la plataforma de lanzamiento al anochecer, foto oscura" width="640" height="427" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Ajustar luz y color.</strong> Brillo, contraste, temperatura y más, con valores exactos. <span class="nota">Gamma 1,60 y saturación +20 · al momento</span></figcaption>
+      </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 750 / 500">
+        <img src="img/ejemplo-texto-despues.webp" alt="La misma foto con el texto «Galaxias lejanas»" width="750" height="500" loading="lazy">
+        <img class="antes" src="img/ejemplo-texto-antes.webp" alt="Foto de cientos de galaxias" width="750" height="500" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Texto y marca de agua.</strong> Con sombra, contorno, giro o repetido en mosaico. <span class="nota">Tamaño 10 % · al momento</span></figcaption>
+      </figure>
     </div>
-    <p class="nota">Tiempos medidos en un ordenador modesto: procesador de 2 núcleos, 8 GB de RAM y sin tarjeta gráfica, con el modelo ya cargado; el primer uso tarda unos segundos más.
-      Con una tarjeta NVIDIA va más rápido. Fotos originales de uso libre (CC0): Lav Varshney (cámara), Stéfan van der Walt (gato) y Rachel Michetti (taza),
-      de la <a href="https://scikit-image.org/docs/stable/api/skimage.data.html" target="_blank" rel="noopener">colección de scikit-image</a>.</p>
+    <p class="nota">Tiempos medidos en un ordenador modesto: procesador de 2 núcleos, 8 GB de RAM y sin tarjeta gráfica, con el modelo ya cargado;
+      el primer uso tarda unos segundos más. Con una tarjeta NVIDIA va más rápido.</p>
+    <!-- PENDIENTE antes de publicar: confirmar la ficha de la foto del coche (img/ejemplo-borrar-*) y ponerla en los créditos -->
+    <p class="nota">Fotos de uso libre: soldado, <a href="https://loc.gov/pictures/item/2013650296/" target="_blank" rel="noopener">Biblioteca del Congreso de EE. UU.</a>;
+      gato, Stéfan van der Walt; hombre con cámara, Lav Varshney; cohete, SpaceX; galaxias, NASA;
+      mapache de las capturas, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.datasets.face.html" target="_blank" rel="noopener">SciPy</a>.</p>
   </section>
 
   <!-- ============================================================ funciones -->
@@ -140,9 +174,9 @@
   <section id="capturas">
     <h2>Capturas</h2>
     <div class="capturas">
-      <figure><a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Panel Ampliar" loading="lazy" width="1440" height="860"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
-      <figure><a href="img/captura-colores.webp" class="js-ampliar" data-pie="Paletas y pixel art con vista previa en directo"><img src="img/captura-colores.webp" alt="Panel Colores con paleta y pixel art" loading="lazy" width="1440" height="860"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
-      <figure><a href="img/captura-pantallas.webp" class="js-ampliar" data-pie="Fondos de pantalla para todos tus dispositivos"><img src="img/captura-pantallas.webp" alt="Panel Fondos de pantalla" loading="lazy" width="1440" height="860"></a><figcaption>Fondos de pantalla para todos tus dispositivos</figcaption></figure>
+      <figure><a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Panel Ampliar" loading="lazy" width="1600" height="900"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
+      <figure><a href="img/captura-colores.webp" class="js-ampliar" data-pie="Paletas y pixel art con vista previa en directo"><img src="img/captura-colores.webp" alt="Panel Colores con paleta y pixel art" loading="lazy" width="1600" height="900"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
+      <figure><a href="img/captura-pantallas.webp" class="js-ampliar" data-pie="Fondos de pantalla para todos tus dispositivos"><img src="img/captura-pantallas.webp" alt="Panel Fondos de pantalla" loading="lazy" width="1600" height="900"></a><figcaption>Fondos de pantalla para todos tus dispositivos</figcaption></figure>
     </div>
   </section>
 
