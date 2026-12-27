@@ -16,9 +16,18 @@
     }
   });
 
+  // ---------------------------------------------------------- comparadores antes / después
+  document.querySelectorAll(".comparador").forEach((c) => {
+    const mando = c.querySelector("input");
+    const mover = () => c.style.setProperty("--x", mando.value + "%");
+    mando.addEventListener("input", mover);
+    mover();   // algunos navegadores recuerdan la posición al volver a la página
+  });
+
   // ---------------------------------------------------------- descarga
   // La última versión publicada trae un instalador por sistema (EstudioImagen-Setup.exe y
-  // EstudioImagen-Linux.deb): el botón de la portada descarga con un clic el del visitante. «Ver versiones» lleva a la página de GitHub con todas.
+  // EstudioImagen-Linux.deb): el botón de la portada descarga con un clic el del
+  // visitante. «Ver versiones» lleva a la página de GitHub con todas.
   const lista = document.querySelector(".js-archivos");
   const todas = document.querySelector(".js-todas");
   const otros = document.querySelector(".js-otros");

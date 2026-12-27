@@ -6,9 +6,9 @@
   <title>Estudio Imagen — editor de imágenes con IA para Windows y Linux</title>
   <meta name="description" content="Editor de imágenes para Windows y Linux con IA local: amplía, quita fondos, restaura caras, colorea fotos antiguas y crea fondos de pantalla. Todo en tu PC, sin subir tus fotos a internet.">
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <meta property="og:title" content="Estudio Imagen">
+  <meta property="og:title" content="Estudio Imagen: mejora tus fotos con IA sin subirlas a internet">
   <meta property="og:description" content="Editor de imágenes con IA que funciona en tu propio PC.">
-  <meta property="og:image" content="img/captura-ampliar.webp">
+  <meta property="og:image" content="https://azazel033.github.io/estudioimagen_web/img/compartir.jpg">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -16,6 +16,7 @@
 <header class="barra">
   <a class="marca" href="#inicio"><img src="img/icono.png" alt="" width="28" height="28"> Estudio Imagen</a>
   <nav>
+    <a href="#ejemplos">Ejemplos</a>
     <a href="#funciones">Funciones</a>
     <a href="#capturas">Capturas</a>
     <a href="#descargar">Descargar</a>
@@ -28,20 +29,27 @@
   <!-- ============================================================ inicio -->
   <section id="inicio" class="portada">
     <div class="portada-texto">
-      <span class="etiqueta">Versión de prueba <span class="js-version"></span></span>
-      <h1>Tus imágenes, mejoradas con IA <em>en tu propio PC</em></h1>
+      <span class="etiqueta">Beta gratuita <span class="js-version"></span></span>
+      <h1>Mejora tus fotos con IA <em>sin subirlas a internet</em></h1>
       <p class="entradilla">Amplía fotos e ilustraciones hasta 8K, quita fondos, borra objetos, restaura caras,
         colorea fotos en blanco y negro y crea fondos de pantalla para todos tus dispositivos.
-        Sin suscripciones y sin subir tus fotos a ningún sitio.</p>
+        Todo se hace en tu PC, sin cuentas ni suscripciones.</p>
       <div class="botones">
         <a class="boton principal js-descargar" href="#descargar">Descargar para Windows</a>
-        <a class="boton" href="#testers">Quiero ser tester</a>
+        <a class="boton" href="#ejemplos">Ver antes y después</a>
       </div>
       <p class="nota js-otro-sistema" hidden><a href="#descargar"></a></p>
-      <p class="nota">Windows 10 y 11, Ubuntu, Linux Mint y Debian (64 bits) · Rápido con tarjeta NVIDIA, también funciona sin ella</p>
+      <p class="nota">Windows 10 y 11, Ubuntu, Linux Mint y Debian (64 bits) · Rápido con tarjeta NVIDIA, también funciona sin ella<br>Abre PNG, JPG, WebP, BMP y TIFF</p>
     </div>
     <figure class="portada-imagen">
-      <a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Ventana de Estudio Imagen con el panel Ampliar" width="1440" height="860"></a>
+      <div class="comparador" style="aspect-ratio: 512 / 384">
+        <img src="img/ejemplo-colorear-despues.webp" alt="La misma fotografía coloreada con IA" width="512" height="384">
+        <img class="antes" src="img/ejemplo-colorear-antes.webp" alt="Fotografía en blanco y negro de un hombre mirando por una cámara en un parque" width="512" height="384">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption class="nota">Coloreada con IA. Los colores son una interpretación: pueden no ser los reales.</figcaption>
     </figure>
   </section>
 
@@ -51,6 +59,47 @@
     <div><strong>Valores exactos</strong><span>Cada ajuste con su número: nada de «un poco más».</span></div>
     <div><strong>Usa tu gráfica</strong><span>Aprovecha las tarjetas NVIDIA; sin ella, usa el procesador.</span></div>
     <div><strong>Gratis</strong><span>Sin cuentas, sin suscripciones y sin marcas de agua.</span></div>
+  </section>
+
+  <!-- ============================================================ ejemplos -->
+  <section id="ejemplos">
+    <h2>Antes y después</h2>
+    <p class="extra">Arrastra la línea para comparar. Son resultados de Estudio Imagen sin retocar.</p>
+    <div class="ejemplos">
+      <figure>
+      <div class="comparador" style="aspect-ratio: 660 / 440">
+        <img src="img/ejemplo-ampliar-despues.webp" alt="El mismo ojo ampliado con IA, con el pelo y el iris nítidos" width="660" height="440" loading="lazy">
+        <img class="antes" src="img/ejemplo-ampliar-antes.webp" alt="Ojo de un gato ampliado sin IA, borroso" width="660" height="440" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Ampliar.</strong> De 451 × 300 a 1804 × 1200 píxeles. Este recorte está al 100 %; el «antes» es la misma ampliación sin IA. <span class="nota">Foto natural, x4 · 2 s</span></figcaption>
+      </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 600 / 400">
+        <img src="img/ejemplo-borrar-despues.webp" alt="La misma taza sin la cucharilla" width="600" height="400" loading="lazy">
+        <img class="antes" src="img/ejemplo-borrar-antes.webp" alt="Taza de café con una cucharilla en el plato" width="600" height="400" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Borrar objetos.</strong> Se pinta encima de la cucharilla y la IA rellena el plato y la madera. <span class="nota">IA (LaMa) · 3 s</span></figcaption>
+      </figure>
+      <figure>
+      <div class="comparador" style="aspect-ratio: 600 / 400">
+        <img src="img/ejemplo-fondo-despues.webp" alt="La taza recortada sobre fondo transparente" width="600" height="400" loading="lazy">
+        <img class="antes" src="img/ejemplo-borrar-antes.webp" alt="Taza de café sobre una mesa de madera" width="600" height="400" loading="lazy">
+        <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
+        <span class="linea" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
+      </div>
+      <figcaption><strong>Quitar fondo.</strong> Funciona mejor con un sujeto entero y bien separado; con pelo y ramas mezclados puede fallar. <span class="nota">Bordes por defecto · 2 s</span></figcaption>
+      </figure>
+    </div>
+    <p class="nota">Tiempos medidos en un ordenador modesto: procesador de 2 núcleos, 8 GB de RAM y sin tarjeta gráfica, con el modelo ya descargado.
+      Con una tarjeta NVIDIA va más rápido. Fotos originales de uso libre (CC0): Lav Varshney (cámara), Stéfan van der Walt (gato) y Rachel Michetti (taza),
+      de la <a href="https://scikit-image.org/docs/stable/api/skimage.data.html" target="_blank" rel="noopener">colección de scikit-image</a>.</p>
   </section>
 
   <!-- ============================================================ funciones -->
@@ -107,6 +156,11 @@
         <p class="js-descargas nota contador" hidden></p>
         <ul class="js-archivos archivos"><li class="nota">Buscando la última versión…</li></ul>
         <a class="boton js-todas" href="#" hidden>Ver versiones</a>
+        <details class="otros-archivos"><summary>Novedades de la versión 13</summary>
+          <ul class="novedades">
+            <li>Versión para Linux (Ubuntu, Linux Mint y Debian).</li>
+            <li>Las fotos de móvil hechas en vertical ya no se abren giradas.</li>
+          </ul></details>
         <details class="js-otros otros-archivos" hidden><summary>Otros archivos de esta versión</summary>
           <p class="nota">Instrucciones, licencias y la lista de huellas. No hacen falta para instalar.</p>
           <ul class="js-otros-lista archivos"></ul></details>
@@ -122,8 +176,10 @@
         <h3>Cómo instalarlo</h3>
         <ol>
           <li>Haz doble clic en <code>EstudioImagen-Setup.exe</code>.</li>
-          <li>Windows puede avisar <em>«Windows protegió su PC»</em> porque el instalador todavía no está firmado.
-            Pulsa <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</li>
+          <li>Windows puede mostrar <em>«Windows protegió su PC»</em>, con «Editor desconocido», porque el instalador
+            todavía no tiene firma digital. Antes de seguir, asegúrate de que lo has descargado de esta página; si quieres
+            más seguridad, <a href="#comprobar">comprueba su huella</a>. Si todo es correcto, pulsa <strong>Más información</strong>
+            y después <strong>Ejecutar de todas formas</strong>.</li>
           <li>Elige la carpeta y si quieres acceso directo en el escritorio. No hace falta ser administrador.</li>
           <li>La primera vez que uses cada función de IA se descarga su modelo (de 5 a 540 MB).</li>
         </ol>
@@ -134,7 +190,7 @@
           <li>Recomendado: tarjeta gráfica NVIDIA. Sin ella, la IA usa el procesador y va más lenta.</li>
           <li>Internet solo para descargar los modelos de IA la primera vez.</li>
         </ul>
-        <h3>Comprobar la descarga</h3>
+        <h3 id="comprobar">Comprobar la descarga</h3>
         <p>Es opcional. Para comprobar que tu descarga es la original y no se ha modificado, abre PowerShell en la
           carpeta de descargas y escribe:</p>
         <pre><code>Get-FileHash .\EstudioImagen-Setup.exe</code></pre>
@@ -203,6 +259,9 @@
   <!-- ============================================================ preguntas -->
   <section id="preguntas">
     <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Qué significa «beta gratuita»?</summary>
+      <p>Que el programa funciona y es gratis, pero todavía lo estamos puliendo. No caduca ni pide registrarse.
+        Lo que aún no hace: abrir fotos HEIC o RAW y cancelar un lote a medias. Si encuentras un fallo, <a href="#testers">avísanos</a>.</p></details>
     <details><summary>¿Mis fotos se suben a internet?</summary>
       <p>No. Toda la IA se ejecuta en tu ordenador. Solo se conecta a internet para descargar los modelos de IA la primera vez que usas cada función.</p></details>
     <details><summary>¿Necesito una tarjeta gráfica NVIDIA?</summary>
@@ -213,7 +272,7 @@
     <details><summary>¿Por qué ocupa tanto?</summary>
       <p>Casi todo son las librerías de NVIDIA (CUDA) que hacen que la IA vaya rápida en la gráfica. Estamos trabajando para reducirlo.</p></details>
     <details><summary>Windows dice que el programa no es seguro</summary>
-      <p>Es el aviso habitual de Windows con programas nuevos que todavía no tienen firma digital. Pulsa «Más información» y «Ejecutar de todas formas».</p></details>
+      <p>Es el aviso habitual de Windows con programas nuevos que todavía no tienen firma digital: Windows no puede confirmar quién los ha hecho. Instálalo solo si lo has descargado de esta página. En <a href="#comprobar">«Comprobar la descarga»</a> explicamos cómo asegurarte de que es el original.</p></details>
     <details><summary>¿Es gratis? ¿Lo puedo compartir?</summary>
       <p>Sí, es gratis, para uso personal o profesional, y las imágenes que crees son tuyas. Para compartirlo,
         comparte el enlace de esta web: el programa no se puede subir a otras páginas ni modificar.

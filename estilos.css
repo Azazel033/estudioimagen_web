@@ -62,9 +62,32 @@ h4 { margin: 0 0 6px; font-size: 17px; color: var(--oro); }
 }
 .entradilla { font-size: 18px; color: #d8cbb8; }
 .portada-imagen { margin: 0; }
-.portada-imagen img, .capturas img {
+.portada-imagen .comparador, .capturas img {
   border-radius: var(--radio); border: 1px solid var(--borde); box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
 }
+
+.portada-imagen figcaption { margin-top: 10px; text-align: center; }
+
+/* ---------- comparador antes / después: la imagen «antes» se recorta en --x */
+.comparador { --x: 50%; position: relative; overflow: hidden; border-radius: var(--radio); border: 1px solid var(--borde); }
+.comparador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.comparador .antes { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.comparador .linea { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--oro); pointer-events: none; }
+.comparador .linea::after {
+  content: "‹ ›"; position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; transform: translate(-50%, -50%);
+  display: grid; place-items: center; border-radius: 50%; background: var(--oro); color: #2a1d10; font-weight: 700; white-space: pre;
+}
+.comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.comparador:has(input:focus-visible) { outline: 2px solid var(--oro); outline-offset: 3px; }
+.rotulo { position: absolute; bottom: 10px; padding: 2px 10px; border-radius: 99px; background: rgba(20, 17, 15, .82); font-size: 13px; pointer-events: none; }
+.rotulo.izq { left: 10px; }
+.rotulo.der { right: 10px; }
+.ejemplos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 22px 0; }
+.ejemplos figure { margin: 0; }
+.ejemplos figcaption { margin-top: 12px; font-size: 15px; color: #d3c5b2; }
+.ejemplos figcaption strong { color: var(--oro); }
+.ejemplos figcaption .nota { display: block; margin-top: 4px; }
+.novedades { margin: 10px 0 4px; padding-left: 20px; font-size: 15px; }
 
 /* ---------- ventajas */
 .ventajas {
@@ -130,7 +153,8 @@ summary { cursor: pointer; font-weight: 600; }
 details p { margin: 10px 0 2px; color: #d3c5b2; }
 
 footer { text-align: center; padding: 40px 24px 50px; margin-top: 40px; border-top: 1px solid var(--borde); }
-footer p { margin: 6px 0; display: flex; justify-content: center; align-items: center; gap: 8px; }
+footer p { margin: 6px 0; }
+footer img { display: inline-block; vertical-align: -4px; margin-right: 4px; }
 
 /* ---------- visor de capturas */
 .js-ampliar { display: block; cursor: zoom-in; }
@@ -162,7 +186,7 @@ footer p { margin: 6px 0; display: flex; justify-content: center; align-items: c
 @media (max-width: 900px) {
   .portada, .descarga { grid-template-columns: 1fr; }
   .ventajas { grid-template-columns: 1fr 1fr; }
-  .capturas, .tarjetas.tres { grid-template-columns: 1fr; }
+  .capturas, .ejemplos, .tarjetas.tres { grid-template-columns: 1fr; }
   .barra nav { display: none; }
   .visor-flecha { position: absolute; bottom: 18px; }
   .visor-flecha.anterior { left: calc(50% - 58px); }
