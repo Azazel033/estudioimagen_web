@@ -141,11 +141,12 @@ h4 { margin: 0 0 6px; font-size: 17px; color: var(--oro); }
 
 /* ---------- descarga */
 .descarga { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.descarga > * { min-width: 0; }  /* en el móvil, que no ensanchen la página */
 .caja-descarga { background: var(--caja); border: 1px solid #6a5444; border-radius: var(--radio); padding: 24px; }
 .archivos { list-style: none; padding: 0; margin: 16px 0 20px; }
 .archivos li { margin-bottom: 10px; }
 .archivos a.boton { display: flex; justify-content: space-between; gap: 16px; }
-.archivos .tam { opacity: .8; font-weight: 400; }
+.archivos .tam { white-space: nowrap; opacity: .8; font-weight: 400; }
 .pasos ol, .pasos ul { padding-left: 22px; }
 .pasos li { margin-bottom: 8px; }
 .pasos h3:not(:first-child) { margin-top: 24px; }

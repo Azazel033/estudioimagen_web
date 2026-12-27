@@ -130,16 +130,16 @@
         <a href="img/originales/taza.png" download>Descargar el original</a></span></figcaption>
       </figure>
       <figure>
-      <div class="comparador" style="aspect-ratio: 672 / 448">
-        <img src="img/ejemplo-fondo-despues.webp" alt="El soldado recortado sobre fondo transparente" width="672" height="448" loading="lazy">
-        <img class="antes" src="img/ejemplo-fondo-antes.webp" alt="Retrato restaurado del soldado, con su fondo y su marco dorado" width="672" height="448" loading="lazy">
+      <div class="comparador" style="aspect-ratio: 780 / 520">
+        <img src="img/ejemplo-fondo-despues.webp" alt="El mapache recortado sobre fondo transparente" width="780" height="520" loading="lazy">
+        <img class="antes" src="img/ejemplo-fondo-antes.webp" alt="Mapache entre hojas verdes" width="780" height="520" loading="lazy">
         <span class="rotulo izq" aria-hidden="true">Antes</span><span class="rotulo der" aria-hidden="true">Después</span>
         <span class="linea" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="1" aria-label="Comparar antes y después">
       </div>
-      <figcaption><strong>Quitar fondo.</strong> Los cuadros indican transparencia. Funciona mejor con un sujeto entero y bien separado; con pelo y ramas mezclados puede fallar. <span class="nota">672 × 448 · Bordes por defecto · 2 s</span>
-        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/ejemplo-fondo" data-ancho="672" data-alto="448" data-titulo="Quitar fondo">Ver al 100 %</button>
-        <a href="img/originales/soldado.png" download>Descargar el original</a></span></figcaption>
+      <figcaption><strong>Quitar fondo.</strong> Los cuadros indican transparencia. Conserva el pelo y los bigotes, sin retocar nada a mano. Si falta o sobra algo, se corrige con un pincel. <span class="nota">1024 × 768 · Mejor calidad · 26 s</span>
+        <span class="acciones"><button type="button" class="enlace js-lupa" data-base="img/grande/fondo" data-ancho="1024" data-alto="768" data-titulo="Quitar fondo">Ver al 100 %</button>
+        <a href="img/originales/mapache.png" download>Descargar el original</a></span></figcaption>
       </figure>
       <figure>
       <div class="comparador" style="aspect-ratio: 640 / 427">
@@ -192,7 +192,7 @@
       <h3>Mejorar con IA</h3>
       <div class="tarjetas">
         <article><h4>Ampliar</h4><p>Hasta x4 o directamente a Full HD, 2K, 4K u 8K, con modelos para ilustración, foto natural o foto dañada, intensidad y reducción de ruido.</p></article>
-        <article><h4>Quitar fondo</h4><p>Detecta el sujeto y deja el fondo transparente, de un color, difuminado o con otra imagen, con ajuste de bordes.</p></article>
+        <article><h4>Quitar fondo</h4><p>Detecta el sujeto y deja el fondo transparente, de un color, difuminado o con otra imagen, con ajuste de bordes y pinceles para corregir a mano.</p></article>
         <article><h4>Restaurar caras</h4><p>Recupera caras borrosas o dañadas en fotos antiguas o de baja calidad.</p></article>
         <article><h4>Colorear</h4><p>Da color a fotos en blanco y negro, en modo rápido o de alta calidad.</p></article>
         <article><h4>Borrar objetos</h4><p>Pinta encima de lo que sobra y la IA rellena el hueco de forma natural.</p></article>
@@ -224,15 +224,18 @@
     <h2>El programa por dentro</h2>
     <figure class="video">
       <video controls muted playsinline preload="none" poster="img/video-portada.webp" width="1280" height="720"
-        aria-label="Demostración: abrir una foto antigua, restaurar la cara, comparar y guardar">
+        aria-label="Demostración: abrir una foto antigua, restaurar la cara, comparar, guardar y cambiar al modo claro">
         <source src="video/demo.mp4" type="video/mp4">
       </video>
-      <figcaption>De la foto original a la restaurada en 43 segundos. Grabado a velocidad real, en Linux y sin tarjeta gráfica. Sin sonido.</figcaption>
+      <figcaption>De la foto original a la restaurada en menos de un minuto. Grabado a velocidad real, en Linux y sin tarjeta gráfica. Sin sonido.</figcaption>
     </figure>
     <div class="capturas">
-      <figure><a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Panel Ampliar" loading="lazy" width="1600" height="900"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
-      <figure><a href="img/captura-colores.webp" class="js-ampliar" data-pie="Paletas y pixel art con vista previa en directo"><img src="img/captura-colores.webp" alt="Panel Colores con paleta y pixel art" loading="lazy" width="1600" height="900"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
-      <figure><a href="img/captura-pantallas.webp" class="js-ampliar" data-pie="Fondos de pantalla para todos tus dispositivos"><img src="img/captura-pantallas.webp" alt="Panel Fondos de pantalla" loading="lazy" width="1600" height="900"></a><figcaption>Fondos de pantalla para todos tus dispositivos</figcaption></figure>
+      <figure><a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Panel Ampliar con la foto de un gato, antes y después" loading="lazy" width="1600" height="900"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
+      <figure><a href="img/captura-fondo.webp" class="js-ampliar" data-pie="Quitar el fondo: en rojo, lo que se va a borrar"><img src="img/captura-fondo.webp" alt="Panel Quitar fondo con un mapache" loading="lazy" width="1600" height="900"></a><figcaption>Quitar el fondo: en rojo, lo que se va a borrar</figcaption></figure>
+      <figure><a href="img/captura-colores.webp" class="js-ampliar" data-pie="Paletas y pixel art con vista previa en directo"><img src="img/captura-colores.webp" alt="Panel Colores con una taza en pixel art" loading="lazy" width="1600" height="900"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
+      <figure><a href="img/captura-pantallas.webp" class="js-ampliar" data-pie="Fondos de pantalla para todos tus dispositivos"><img src="img/captura-pantallas.webp" alt="Panel Fondos de pantalla con la vista previa de un móvil" loading="lazy" width="1600" height="900"></a><figcaption>Fondos de pantalla para todos tus dispositivos</figcaption></figure>
+      <figure><a href="img/captura-lotes.webp" class="js-ampliar" data-pie="Varios pasos para una carpeta entera"><img src="img/captura-lotes.webp" alt="Panel Por lotes con la lista de pasos" loading="lazy" width="1600" height="900"></a><figcaption>Varios pasos para una carpeta entera</figcaption></figure>
+      <figure><a href="img/captura-claro.webp" class="js-ampliar" data-pie="También en modo claro"><img src="img/captura-claro.webp" alt="Panel Ajustes en modo claro con la foto de un cohete" loading="lazy" width="1600" height="900"></a><figcaption>También en modo claro</figcaption></figure>
     </div>
   </section>
 
@@ -246,10 +249,12 @@
         <p class="js-descargas nota contador" hidden></p>
         <ul class="js-archivos archivos"><li class="nota">Buscando la última versión…</li></ul>
         <a class="boton js-todas" href="#" hidden>Ver versiones</a>
-        <details class="otros-archivos"><summary>Novedades de la versión 13</summary>
+        <details class="otros-archivos"><summary>Novedades de la versión 14</summary>
           <ul class="novedades">
-            <li>Versión experimental para Linux (Ubuntu, Linux Mint y Debian).</li>
-            <li>Las fotos de móvil hechas en vertical ya no se abren giradas.</li>
+            <li>Interfaz nueva, en modo claro y oscuro.</li>
+            <li>«Quitar fondo» recorta mucho mejor el pelo y los detalles finos.</li>
+            <li>Pinceles para corregir el recorte a mano.</li>
+            <li>El antes y el después se ven al terminar de ampliar, colorear o restaurar caras.</li>
           </ul></details>
         <details class="js-otros otros-archivos" hidden><summary>Otros archivos de esta versión</summary>
           <p class="nota">Instrucciones, licencias y la lista de huellas. No hacen falta para instalar.</p>
@@ -336,7 +341,7 @@
       </article>
       <article>
         <h4>He encontrado un error</h4>
-        <p>Cuéntanos qué hacías y qué pasó. Si salió un error, pulsa <em>«Mostrar detalles»</em> y copia ese texto.
+        <p>Cuéntanos qué hacías y qué pasó. Si salió un error, pulsa <em>«Mostrar detalles»</em> y copia ese texto. También puedes usar <em>Ayuda → «Copiar informe para soporte»</em>.
           Una captura ayuda mucho.</p>
         <a class="boton principal js-formulario" href="#">Avisar de un error</a>
       </article>
@@ -377,7 +382,7 @@
   <p><img src="img/icono.png" alt="" width="20" height="20"> Estudio Imagen · hecho por Daniel Caballero Wawoe</p>
   <p class="nota"><a href="LICENCIA.txt">Licencia de uso</a> · <a href="aviso-legal.html">Aviso legal y privacidad</a> · Las licencias de los componentes de terceros
     van con el programa (<code>LICENCIAS_TERCEROS.txt</code>) y con cada versión publicada.</p>
-  <p class="nota">Los modelos de IA son de sus autores (Real-ESRGAN, LaMa, ISNet, GFPGAN, DDColor) y se descargan desde sus publicaciones oficiales.</p>
+  <p class="nota">Los modelos de IA son de sus autores (Real-ESRGAN, LaMa, BiRefNet, ISNet, GFPGAN, DDColor) y se descargan desde sus publicaciones oficiales.</p>
 </footer>
 
 <!-- Visor de capturas: se abre al pulsar una captura -->
