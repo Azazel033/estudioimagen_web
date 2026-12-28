@@ -20,6 +20,7 @@
     <a href="#funciones">Funciones</a>
     <a href="#capturas">Vídeo</a>
     <a href="#descargar">Descargar</a>
+    <a href="novedades.html">Novedades</a>
     <a href="#testers">Testers</a>
     <a href="#preguntas">Preguntas</a>
   </nav>
@@ -195,7 +196,7 @@
         <article><h4>Quitar fondo</h4><p>Detecta el sujeto y deja el fondo transparente, de un color, difuminado o con otra imagen, con ajuste de bordes y pinceles para corregir a mano.</p></article>
         <article><h4>Restaurar caras</h4><p>Recupera caras borrosas o dañadas en fotos antiguas o de baja calidad.</p></article>
         <article><h4>Colorear</h4><p>Da color a fotos en blanco y negro, en modo rápido o de alta calidad.</p></article>
-        <article><h4>Borrar objetos</h4><p>Pinta encima de lo que sobra y la IA rellena el hueco de forma natural.</p></article>
+        <article><h4>Borrar objetos</h4><p>Pasa el pincel por lo que sobra: la marca se ajusta al objeto y la IA rellena el hueco.</p></article>
       </div>
     </div>
     <div class="grupo">
@@ -227,14 +228,17 @@
         aria-label="Demostración: abrir una foto antigua, restaurar la cara, comparar, guardar y cambiar al modo claro">
         <source src="video/demo.mp4" type="video/mp4">
       </video>
-      <figcaption>De la foto original a la restaurada en menos de un minuto. Grabado a velocidad real, en Linux y sin tarjeta gráfica. Sin sonido.</figcaption>
+      <figcaption>De la foto original a la restaurada en un minuto. Grabado a velocidad real, en Linux y sin tarjeta gráfica. Sin sonido.</figcaption>
     </figure>
     <div class="capturas">
       <figure><a href="img/captura-ampliar.webp" class="js-ampliar" data-pie="Ampliar con IA hasta 8K"><img src="img/captura-ampliar.webp" alt="Panel Ampliar con la foto de un gato, antes y después" loading="lazy" width="1600" height="900"></a><figcaption>Ampliar con IA hasta 8K</figcaption></figure>
       <figure><a href="img/captura-fondo.webp" class="js-ampliar" data-pie="Quitar el fondo: en rojo, lo que se va a borrar"><img src="img/captura-fondo.webp" alt="Panel Quitar fondo con un mapache" loading="lazy" width="1600" height="900"></a><figcaption>Quitar el fondo: en rojo, lo que se va a borrar</figcaption></figure>
+      <figure><a href="img/captura-borrar.webp" class="js-ampliar" data-pie="Borrar objetos: la marca se ajusta sola a la cucharilla"><img src="img/captura-borrar.webp" alt="Panel Borrar objetos con la cucharilla de una taza marcada en rojo" loading="lazy" width="1600" height="900"></a><figcaption>Borrar objetos: la marca se ajusta sola a la cucharilla</figcaption></figure>
       <figure><a href="img/captura-colores.webp" class="js-ampliar" data-pie="Paletas y pixel art con vista previa en directo"><img src="img/captura-colores.webp" alt="Panel Colores con una taza en pixel art" loading="lazy" width="1600" height="900"></a><figcaption>Paletas y pixel art con vista previa en directo</figcaption></figure>
+      <figure><a href="img/captura-vector.webp" class="js-ampliar" data-pie="Vectorizar una foto de un texto escrito a mano"><img src="img/captura-vector.webp" alt="Panel Vectorizar con fórmulas escritas a mano en blanco y negro" loading="lazy" width="1600" height="900"></a><figcaption>Vectorizar una foto de un texto escrito a mano</figcaption></figure>
       <figure><a href="img/captura-pantallas.webp" class="js-ampliar" data-pie="Fondos de pantalla para todos tus dispositivos"><img src="img/captura-pantallas.webp" alt="Panel Fondos de pantalla con la vista previa de un móvil" loading="lazy" width="1600" height="900"></a><figcaption>Fondos de pantalla para todos tus dispositivos</figcaption></figure>
       <figure><a href="img/captura-lotes.webp" class="js-ampliar" data-pie="Varios pasos para una carpeta entera"><img src="img/captura-lotes.webp" alt="Panel Por lotes con la lista de pasos" loading="lazy" width="1600" height="900"></a><figcaption>Varios pasos para una carpeta entera</figcaption></figure>
+      <figure><a href="img/captura-preferencias.webp" class="js-ampliar" data-pie="Preferencias: aspecto, memoria y modelos"><img src="img/captura-preferencias.webp" alt="Ventana de preferencias" loading="lazy" width="1600" height="900"></a><figcaption>Preferencias: aspecto, memoria y modelos</figcaption></figure>
       <figure><a href="img/captura-claro.webp" class="js-ampliar" data-pie="También en modo claro"><img src="img/captura-claro.webp" alt="Panel Ajustes en modo claro con la foto de un cohete" loading="lazy" width="1600" height="900"></a><figcaption>También en modo claro</figcaption></figure>
     </div>
   </section>
@@ -249,13 +253,14 @@
         <p class="js-descargas nota contador" hidden></p>
         <ul class="js-archivos archivos"><li class="nota">Buscando la última versión…</li></ul>
         <a class="boton js-todas" href="#" hidden>Ver versiones</a>
-        <details class="otros-archivos"><summary>Novedades de la versión 14</summary>
+        <details class="otros-archivos"><summary>Novedades de la versión 15</summary>
           <ul class="novedades">
-            <li>Interfaz nueva, en modo claro y oscuro.</li>
-            <li>«Quitar fondo» recorta mucho mejor el pelo y los detalles finos.</li>
-            <li>Pinceles para corregir el recorte a mano.</li>
-            <li>El antes y el después se ven al terminar de ampliar, colorear o restaurar caras.</li>
-          </ul></details>
+            <li>Pincel que se ajusta solo al objeto, para quitar fondos y borrar.</li>
+            <li>El pelo ya no lleva un filo del fondo antiguo.</li>
+            <li>Caras restauradas con más detalle.</li>
+            <li>Ventana de preferencias y descarga de todos los modelos de una vez.</li>
+          </ul>
+          <p class="nota"><a href="novedades.html">Ver los cambios de todas las versiones</a></p></details>
         <details class="js-otros otros-archivos" hidden><summary>Otros archivos de esta versión</summary>
           <p class="nota">Instrucciones, licencias y la lista de huellas. No hacen falta para instalar.</p>
           <ul class="js-otros-lista archivos"></ul></details>
@@ -382,7 +387,7 @@
   <p><img src="img/icono.png" alt="" width="20" height="20"> Estudio Imagen · hecho por Daniel Caballero Wawoe</p>
   <p class="nota"><a href="LICENCIA.txt">Licencia de uso</a> · <a href="aviso-legal.html">Aviso legal y privacidad</a> · Las licencias de los componentes de terceros
     van con el programa (<code>LICENCIAS_TERCEROS.txt</code>) y con cada versión publicada.</p>
-  <p class="nota">Los modelos de IA son de sus autores (Real-ESRGAN, LaMa, BiRefNet, ISNet, GFPGAN, DDColor) y se descargan desde sus publicaciones oficiales.</p>
+  <p class="nota">Los modelos de IA son de sus autores (Real-ESRGAN, LaMa, BiRefNet, EfficientSAM, ISNet, GFPGAN, DDColor) y se descargan desde sus publicaciones oficiales.</p>
 </footer>
 
 <!-- Visor de capturas: se abre al pulsar una captura -->
